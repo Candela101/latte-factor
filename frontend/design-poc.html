@@ -1,0 +1,1884 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Latte Factor - Design POC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --color-bg: #f7f2e8;
+        --color-surface: #efe9df;
+        --color-surface-soft: #e8ded1;
+        --color-text: #1d1a16;
+        --color-text-muted: #6e6760;
+        --color-border: rgba(29, 26, 22, 0.12);
+        --color-coffee: #a35828;
+        --color-coffee-dark: #1d1a16;
+        --color-finance: #1d1a16;
+        --color-clarity: #a35828;
+        --color-warning: #a35828;
+        --color-danger: #b84a4a;
+        --shadow-soft: rgba(29, 26, 22, 0.06) 0 1px 2px;
+        --shadow-card: rgba(29, 26, 22, 0.05) 0 1px 2px;
+        --radius: 8px;
+        --stats-side-column: 360px;
+        --font-display: "Fraunces", ui-serif, Georgia, serif;
+        --font-body: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      }
+
+      [data-theme="dark"] {
+        color-scheme: light;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--color-bg);
+        color: var(--color-text);
+        font-family: var(--font-body);
+        font-size: 17px;
+        line-height: 1.65;
+        letter-spacing: -0.005em;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      .page {
+        width: min(100%, 1120px);
+        margin: 0 auto;
+        padding: 24px 22px 64px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 48px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        min-width: 0;
+        gap: 12px;
+      }
+
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        border-radius: 4px;
+        background: var(--color-text);
+        color: var(--color-bg);
+      }
+
+      .brand-copy strong {
+        display: block;
+        font-size: 18px;
+        line-height: 1.1;
+      }
+
+      .brand-copy span {
+        color: var(--color-text-muted);
+        font-size: 13px;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        max-width: 100%;
+        overflow-x: auto;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        scrollbar-width: none;
+      }
+
+      .nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav button {
+        min-height: 36px;
+        border: 0;
+        border-bottom: 1.5px solid transparent;
+        border-radius: 4px 4px 0 0;
+        padding: 8px 2px;
+        background: transparent;
+        color: var(--color-text-muted);
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .nav button.active {
+        border-bottom-color: var(--color-coffee);
+        background: transparent;
+        color: var(--color-text);
+      }
+
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .button {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        padding: 0 16px;
+        background: var(--color-surface);
+        color: var(--color-text);
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .button.primary {
+        border-color: var(--color-finance);
+        background: var(--color-finance);
+        color: var(--color-bg);
+      }
+
+      .button.secondary {
+        border-color: var(--color-border);
+        background: var(--color-surface-soft);
+      }
+
+      .button.icon-only {
+        width: 44px;
+        padding: 0;
+      }
+
+      .button:hover,
+      .nav button:hover,
+      .category-pill:hover {
+        background: rgba(163, 88, 40, 0.14);
+        box-shadow: none;
+      }
+
+      .intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 10px;
+        color: var(--color-coffee);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 720px;
+        font-family: var(--font-display);
+        font-size: clamp(42px, 7vw, 68px);
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+
+      .intro p {
+        max-width: 560px;
+        margin-top: 10px;
+        color: var(--color-text-muted);
+      }
+
+      .period-card {
+        min-width: 210px;
+        padding: 14px 16px;
+        border: 1px solid var(--color-border);
+        border-radius: 14px;
+        background: var(--color-surface);
+      }
+
+      .period-card span {
+        display: block;
+        color: var(--color-text-muted);
+        font-size: 12px;
+        font-family: var(--font-mono);
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .period-card strong {
+        display: block;
+        margin-top: 2px;
+        font-size: 16px;
+      }
+
+      .focus-card {
+        display: grid;
+        grid-template-columns: minmax(250px, 0.72fr) minmax(0, 1fr);
+        gap: 30px;
+        padding: 28px;
+        border: 1px solid var(--color-border);
+        border-radius: 14px;
+        background: var(--color-surface);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .focus-card,
+      .panel,
+      .period-card,
+      .modal {
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.34),
+          var(--shadow-card);
+      }
+
+      .metric-label {
+        color: var(--color-text-muted);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .metric-value {
+        margin-top: 8px;
+        font-family: var(--font-display);
+        font-size: clamp(48px, 7vw, 72px);
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .soft-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-top: 20px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: var(--color-surface-soft);
+        color: var(--color-text);
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .muted-note {
+        margin-top: 12px;
+        color: var(--color-text-muted);
+        font-size: 14px;
+      }
+
+      .mini-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 24px;
+      }
+
+      .mini-stat {
+        padding: 12px;
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        background: var(--color-bg);
+      }
+
+      .mini-stat span {
+        color: var(--color-text-muted);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .mini-stat strong {
+        display: block;
+        margin-top: 4px;
+        font-family: var(--font-display);
+        font-size: 22px;
+        font-weight: 400;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .chart-panel {
+        min-width: 0;
+      }
+
+      .chart-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 10px;
+      }
+
+      .chart-top h2 {
+        font-family: var(--font-display);
+        font-size: 28px;
+        font-weight: 500;
+        line-height: 1.2;
+      }
+
+      .chart-top span {
+        color: var(--color-text-muted);
+        font-size: 13px;
+      }
+
+      .chip {
+        min-height: 34px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        padding: 0 11px;
+        background: var(--color-bg);
+        color: var(--color-text-muted);
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .line-chart svg {
+        width: 100%;
+        min-height: 250px;
+        display: block;
+      }
+
+      .grid-line,
+      .axis-line {
+        stroke: var(--color-border);
+        stroke-width: 1;
+        opacity: 0;
+      }
+
+      .chart-area {
+        fill: rgba(29, 26, 22, 0.04);
+      }
+
+      .chart-line {
+        fill: none;
+        stroke: var(--color-text);
+        stroke-width: 1.25;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .chart-target {
+        fill: none;
+        stroke: var(--color-coffee);
+        stroke-width: 1.25;
+        stroke-dasharray: 6 8;
+        stroke-linecap: round;
+      }
+
+      .chart-dot {
+        fill: var(--color-coffee);
+        stroke: var(--color-coffee);
+        stroke-width: 2;
+      }
+
+      .chart-label {
+        fill: var(--color-text-muted);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+      }
+
+      .summary-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 0.48fr);
+        gap: 14px;
+        margin-top: 14px;
+      }
+
+      .panel {
+        border: 1px solid var(--color-border);
+        border-radius: 14px;
+        background: var(--color-surface);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.34),
+          var(--shadow-card);
+      }
+
+      .panel.pad {
+        padding: 18px;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        font-family: var(--font-display);
+        font-size: 28px;
+        font-weight: 500;
+        line-height: 1.2;
+        letter-spacing: -0.015em;
+      }
+
+      .section-header span {
+        color: var(--color-text-muted);
+        font-size: 13px;
+      }
+
+      .category-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .category-pill {
+        min-width: 0;
+        display: grid;
+        grid-template-columns: 36px minmax(0, 1fr);
+        align-items: center;
+        gap: 10px;
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        padding: 10px;
+        background: var(--color-bg);
+        text-align: left;
+      }
+
+      .category-icon,
+      .expense-icon {
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        border-radius: var(--radius);
+        color: #fff;
+        font-size: 17px;
+      }
+
+      .category-copy strong,
+      .expense-main strong {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .category-copy span,
+      .expense-main span {
+        color: var(--color-text-muted);
+        font-size: 12px;
+      }
+
+      .movement-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .movement {
+        display: grid;
+        grid-template-columns: 36px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .amount {
+        font-weight: 900;
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .quiet-link {
+        border: 0;
+        padding: 0;
+        background: transparent;
+        color: var(--color-clarity);
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .view {
+        display: none;
+      }
+
+      .view.active {
+        display: block;
+      }
+
+      .view-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 0.46fr);
+        gap: 14px;
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .search {
+        min-height: 42px;
+        min-width: min(100%, 280px);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        padding: 0 12px;
+        background: var(--color-bg);
+        color: var(--color-text);
+      }
+
+      .ledger-list,
+      .settings-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .ledger-item {
+        display: grid;
+        grid-template-columns: 38px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border: 1px solid var(--color-border);
+        border-radius: 14px;
+        background: var(--color-bg);
+      }
+
+      .ledger-item:hover,
+      .category-card:hover {
+        transform: translateY(-1px);
+        box-shadow: none;
+        border-color: rgba(29, 26, 22, 0.18);
+      }
+
+      .ledger-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        color: var(--color-text-muted);
+        font-size: 12px;
+      }
+
+      .side-note {
+        display: grid;
+        gap: 12px;
+      }
+
+      .quiet-stat {
+        padding: 14px;
+        border: 1px solid var(--color-border);
+        border-radius: 14px;
+        background: var(--color-bg);
+      }
+
+      .quiet-stat span {
+        color: var(--color-text-muted);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .quiet-stat strong {
+        display: block;
+        margin-top: 4px;
+        font-family: var(--font-display);
+        font-size: 28px;
+        font-weight: 400;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .category-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .category-card {
+        display: grid;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px;
+        border: 1px solid var(--color-border);
+        border-radius: 14px;
+        background: var(--color-surface);
+      }
+
+      .category-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .category-card h3 {
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 500;
+        letter-spacing: -0.015em;
+      }
+
+      .category-card p {
+        color: var(--color-text-muted);
+        font-size: 13px;
+      }
+
+      .progress {
+        height: 4px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: var(--color-surface-soft);
+      }
+
+      .progress span {
+        display: block;
+        width: var(--width);
+        height: 100%;
+        border-radius: inherit;
+        background: var(--accent);
+      }
+
+      .settings-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .setting-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .setting-row:last-child {
+        border-bottom: 0;
+      }
+
+      .setting-row strong {
+        display: block;
+        font-size: 14px;
+      }
+
+      .setting-row span {
+        color: var(--color-text-muted);
+        font-size: 13px;
+      }
+
+      .switch {
+        width: 48px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        border: 1px solid color-mix(in srgb, var(--color-finance) 45%, var(--color-border));
+        border-radius: 999px;
+        padding: 3px;
+        background: color-mix(in srgb, var(--color-finance) 18%, var(--color-surface));
+      }
+
+      .switch span {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--color-finance);
+      }
+
+      .import-box {
+        display: grid;
+        gap: 12px;
+        padding: 16px;
+        border: 1px dashed var(--color-border);
+        border-radius: var(--radius);
+        background: var(--color-bg);
+      }
+
+      .stats-dashboard {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) var(--stats-side-column);
+        gap: 14px;
+        align-items: start;
+      }
+
+      .stats-main-column,
+      .stats-side-column {
+        display: grid;
+        gap: 14px;
+        min-width: 0;
+      }
+
+      .stats-main-column {
+        gap: 8px;
+      }
+
+      .stats-dashboard > * {
+        min-width: 0;
+      }
+
+      .budget-ring-wrap {
+        display: grid;
+        grid-template-columns: 140px minmax(0, 1fr);
+        align-items: center;
+        gap: 16px;
+      }
+
+      .budget-ring {
+        position: relative;
+        width: 140px;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background:
+          conic-gradient(
+            var(--color-coffee) 0 57%,
+            var(--color-surface-soft) 57% 100%
+          );
+      }
+
+      .budget-ring::after {
+        content: "";
+        position: absolute;
+        inset: 18px;
+        border-radius: inherit;
+        background: var(--color-surface);
+      }
+
+      .budget-ring-center {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: grid;
+        place-content: center;
+        text-align: center;
+      }
+
+      .budget-ring-center strong {
+        font-family: var(--font-display);
+        font-size: 32px;
+        font-weight: 400;
+        line-height: 1;
+      }
+
+      .budget-ring-center span {
+        color: var(--color-text-muted);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .stats-line svg {
+        width: 100%;
+        min-height: 310px;
+        display: block;
+      }
+
+      .expected-line {
+        fill: none;
+        stroke: var(--color-coffee);
+        stroke-width: 1.25;
+        stroke-dasharray: 7 8;
+        stroke-linecap: round;
+      }
+
+      .stats-bars {
+        display: grid;
+        align-content: center;
+        flex: 1;
+        gap: 18px;
+        min-height: 208px;
+        width: 100%;
+      }
+
+      .stats-bar-row {
+        display: grid;
+        grid-template-columns: 150px minmax(180px, 1fr) 96px;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .stats-bar-row strong {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 14px;
+      }
+
+      .stats-bar-row .amount {
+        font-size: 15px;
+        font-weight: 600;
+        text-align: right;
+      }
+
+      .stats-bar-track {
+        height: 6px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(29, 26, 22, 0.16);
+      }
+
+      .stats-bar-fill {
+        width: var(--width);
+        height: 100%;
+        border-radius: inherit;
+        background: var(--accent);
+      }
+
+      .day-bars {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 16px;
+        flex: 1;
+        min-height: 208px;
+        padding-top: 8px;
+        width: 100%;
+      }
+
+      .day-bar {
+        display: grid;
+        grid-template-rows: 1fr auto;
+        align-items: end;
+        justify-items: center;
+        gap: 8px;
+        height: 100%;
+        min-width: 0;
+        text-align: center;
+      }
+
+      .day-bar div {
+        height: var(--height);
+        width: 8px;
+        min-height: 24px;
+        margin: 0 auto;
+        border-radius: 999px;
+        background: rgba(29, 26, 22, 0.16);
+      }
+
+      .day-bar:nth-child(4) div {
+        background: var(--color-coffee);
+      }
+
+      .day-bar strong {
+        color: var(--color-text-muted);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+      }
+
+      .stats-panel {
+        min-height: 340px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .stat-stack {
+        display: grid;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .stats-explain {
+        margin-top: 14px;
+        padding: 12px;
+        border: 1px solid var(--color-border);
+        border-radius: 14px;
+        background: var(--color-surface-soft);
+      }
+
+      .stats-explain strong {
+        display: block;
+        font-size: 14px;
+      }
+
+      .stats-explain span {
+        display: block;
+        margin-top: 2px;
+        color: var(--color-text-muted);
+        font-size: 13px;
+      }
+
+      .mobile-tabs {
+        display: none;
+      }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        background: rgba(16, 12, 9, 0.44);
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal {
+        width: min(100%, 460px);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        background: var(--color-surface);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.34),
+          0 32px 80px -24px rgba(29, 26, 22, 0.28);
+      }
+
+      .modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 18px 18px 0;
+      }
+
+      .modal-header h2 {
+        font-size: 22px;
+      }
+
+      .modal-body {
+        display: grid;
+        gap: 14px;
+        padding: 18px;
+      }
+
+      .field {
+        display: grid;
+        gap: 7px;
+      }
+
+      .field label {
+        color: var(--color-text-muted);
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .field input {
+        min-height: 44px;
+        width: 100%;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        padding: 0 12px;
+        background: var(--color-bg);
+        color: var(--color-text);
+      }
+
+      .quick-cats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .quick-cat {
+        min-height: 72px;
+        display: grid;
+        place-items: center;
+        gap: 5px;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        background: var(--color-surface);
+        color: var(--color-text);
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .quick-cat.active {
+        border-color: color-mix(in srgb, var(--cat) 72%, var(--color-border));
+        background: color-mix(in srgb, var(--cat) 14%, var(--color-surface));
+      }
+
+      .modal-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        padding: 0 18px 18px;
+      }
+
+      .icon {
+        width: 18px;
+        height: 18px;
+        display: inline-block;
+        flex: 0 0 18px;
+      }
+
+      .icon svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .button,
+        .nav button,
+        .category-pill,
+        .category-card,
+        .ledger-item,
+        .quick-cat {
+          transition:
+            transform 180ms ease,
+            box-shadow 180ms ease,
+            background 180ms ease,
+            color 180ms ease,
+            border-color 180ms ease;
+        }
+      }
+
+      @media (max-width: 980px) {
+        .focus-card,
+        .summary-row,
+        .intro,
+        .view-grid,
+        .settings-grid,
+        .stats-dashboard {
+          grid-template-columns: 1fr;
+        }
+
+        .period-card {
+          width: fit-content;
+          min-width: 0;
+        }
+
+        .category-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .category-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+      }
+
+      @media (max-width: 760px) {
+        .page {
+          padding: 16px 14px 88px;
+        }
+
+        .topbar {
+          margin-bottom: 24px;
+        }
+
+        .nav {
+          display: none;
+        }
+
+        .brand-copy span {
+          display: none;
+        }
+
+        .actions .primary {
+          position: fixed;
+          right: 14px;
+          bottom: 76px;
+          z-index: 12;
+          box-shadow: var(--shadow-soft);
+        }
+
+        .intro {
+          margin-bottom: 14px;
+        }
+
+        .period-card {
+          display: none;
+        }
+
+        .focus-card,
+        .panel.pad {
+          padding: 16px;
+        }
+
+        .metric-value {
+          font-size: clamp(42px, 14vw, 58px);
+        }
+
+        .mini-stats {
+          grid-template-columns: 1fr;
+        }
+
+        .chart-top {
+          flex-direction: column;
+        }
+
+        .line-chart svg {
+          min-height: 220px;
+        }
+
+        .category-strip {
+          grid-template-columns: 1fr;
+        }
+
+        .category-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .budget-ring-wrap {
+          grid-template-columns: 1fr;
+        }
+
+        .budget-ring-wrap {
+          justify-items: center;
+        }
+
+        .stats-bar-row {
+          grid-template-columns: 92px minmax(0, 1fr);
+        }
+
+        .stats-bar-row .amount {
+          grid-column: 2;
+          text-align: left;
+        }
+
+        .ledger-item {
+          grid-template-columns: 38px minmax(0, 1fr);
+        }
+
+        .ledger-item .amount {
+          grid-column: 2;
+          text-align: left;
+        }
+
+        .mobile-tabs {
+          position: fixed;
+          right: 0;
+          bottom: 0;
+          left: 0;
+          z-index: 10;
+          display: grid;
+          grid-template-columns: repeat(5, 1fr);
+          gap: 4px;
+          padding: 8px;
+          border-top: 1px solid var(--color-border);
+          background: var(--color-bg);
+          backdrop-filter: blur(18px);
+        }
+
+        .mobile-tabs button {
+          min-height: 48px;
+          border: 0;
+          border-bottom: 1.5px solid transparent;
+          border-radius: 4px 4px 0 0;
+          background: transparent;
+          color: var(--color-text-muted);
+          font-size: 11px;
+          font-weight: 900;
+        }
+
+        .mobile-tabs button.active {
+          border-bottom-color: var(--color-coffee);
+          background: transparent;
+          color: var(--color-text);
+        }
+
+        .quick-cats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span class="icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M5 8h10v6a5 5 0 0 1-5 5 5 5 0 0 1-5-5Z"></path>
+                <path d="M15 9h2.5a2.5 2.5 0 0 1 0 5H15"></path>
+                <path d="M7 3v2"></path>
+                <path d="M11 3v2"></path>
+              </svg>
+            </span>
+          </div>
+          <div class="brand-copy">
+            <strong>Latte Factor</strong>
+            <span>Control personal</span>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Navegación principal">
+          <button class="active" data-tab="home" type="button">Inicio</button>
+          <button data-tab="movements" type="button">Movimientos</button>
+          <button data-tab="categories" type="button">Categorías</button>
+          <button data-tab="statistics" type="button">Estadísticas</button>
+          <button data-tab="settings" type="button">Ajustes</button>
+        </nav>
+
+        <div class="actions">
+          <button class="button primary" id="openModal" type="button">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+            </span>
+            Añadir gasto
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="view active" data-view="home">
+        <section class="intro" aria-labelledby="page-title">
+          <div>
+            <div class="eyebrow">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M6 8h11a4 4 0 0 1 0 8H8a6 6 0 0 1 0-12h9"></path></svg>
+              </span>
+              Desde tu última nómina
+            </div>
+            <h1 id="page-title">Tus gastos, sin ruido.</h1>
+            <p>Una vista corta para saber cómo vas y registrar lo siguiente sin perder el hilo.</p>
+          </div>
+          <div class="period-card" aria-label="Periodo actual">
+            <span>Periodo actual</span>
+            <strong>25 mayo - 14 junio</strong>
+          </div>
+        </section>
+
+        <section class="focus-card" aria-label="Resumen principal">
+          <div>
+            <div class="metric-label">Gasto acumulado</div>
+            <div class="metric-value">624,80 EUR</div>
+            <div class="soft-status">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>
+              </span>
+              Vas bien
+            </div>
+            <p class="muted-note">12% por debajo de tu ritmo habitual desde la nómina.</p>
+
+            <div class="mini-stats">
+              <div class="mini-stat">
+                <span>Disponible</span>
+                <strong>1.225,20 EUR</strong>
+              </div>
+              <div class="mini-stat">
+                <span>Hoy</span>
+                <strong>28,40 EUR</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-panel">
+            <div class="chart-top">
+              <div>
+                <h2>Evolución</h2>
+                <span>Gasto desde el día de cobro</span>
+              </div>
+              <span class="chip">21 días</span>
+            </div>
+            <div class="line-chart" aria-label="Gráfica de evolución de gasto">
+              <svg viewBox="0 0 640 280" role="img">
+                <title>Evolución del gasto desde la última nómina</title>
+                <path class="grid-line" d="M46 44H606"></path>
+                <path class="grid-line" d="M46 114H606"></path>
+                <path class="grid-line" d="M46 184H606"></path>
+                <path class="axis-line" d="M46 238H606"></path>
+                <text class="chart-label" x="46" y="265">25 may</text>
+                <text class="chart-label" x="294" y="265">4 jun</text>
+                <text class="chart-label" x="560" y="265">Hoy</text>
+                <path class="chart-area" d="M46 226 C93 220 126 202 164 197 C204 191 224 166 266 162 C305 158 333 139 374 134 C412 130 438 105 478 104 C525 102 552 77 606 66 L606 238 L46 238Z"></path>
+                <path class="chart-target" d="M46 232 C145 210 228 182 322 150 C420 116 511 84 606 50"></path>
+                <path class="chart-line" d="M46 226 C93 220 126 202 164 197 C204 191 224 166 266 162 C305 158 333 139 374 134 C412 130 438 105 478 104 C525 102 552 77 606 66"></path>
+                <circle class="chart-dot" cx="46" cy="226" r="5"></circle>
+                <circle class="chart-dot" cx="266" cy="162" r="5"></circle>
+                <circle class="chart-dot" cx="478" cy="104" r="5"></circle>
+                <circle class="chart-dot" cx="606" cy="66" r="6"></circle>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <section class="summary-row" aria-label="Detalle resumido">
+          <div class="panel pad">
+            <div class="section-header">
+              <div>
+                <h2>Categorías principales</h2>
+                <span>Solo las que mueven el periodo</span>
+              </div>
+              <button class="quiet-link" data-open-tab="categories" type="button">Ver todas</button>
+            </div>
+            <div class="category-strip">
+              <button class="category-pill" type="button">
+                <span class="category-icon" style="background:#c86f3d">🍽</span>
+                <span class="category-copy"><strong>Comida</strong><span>169 EUR</span></span>
+              </button>
+              <button class="category-pill" type="button">
+                <span class="category-icon" style="background:#9a623a">☕</span>
+                <span class="category-copy"><strong>Café</strong><span>94 EUR</span></span>
+              </button>
+              <button class="category-pill" type="button">
+                <span class="category-icon" style="background:#487b9b">🚆</span>
+                <span class="category-copy"><strong>Transporte</strong><span>92 EUR</span></span>
+              </button>
+              <button class="category-pill" type="button">
+                <span class="category-icon" style="background:#7c6fb0">↻</span>
+                <span class="category-copy"><strong>Suscripciones</strong><span>80 EUR</span></span>
+              </button>
+            </div>
+          </div>
+
+          <aside class="panel pad">
+            <div class="section-header">
+              <div>
+                <h2>Últimos</h2>
+                <span>Movimientos recientes</span>
+              </div>
+              <button class="quiet-link" data-open-tab="movements" type="button">Abrir</button>
+            </div>
+            <div class="movement-list">
+              <div class="movement">
+                <span class="expense-icon" style="background:#9a623a">☕</span>
+                <div class="expense-main"><strong>Café de media mañana</strong><span>Hoy</span></div>
+                <span class="amount">4,20</span>
+              </div>
+              <div class="movement">
+                <span class="expense-icon" style="background:#c86f3d">🍽</span>
+                <div class="expense-main"><strong>Compra semanal</strong><span>Ayer</span></div>
+                <span class="amount">46,80</span>
+              </div>
+              <div class="movement">
+                <span class="expense-icon" style="background:#487b9b">🚆</span>
+                <div class="expense-main"><strong>Abono transporte</strong><span>6 jun</span></div>
+                <span class="amount">32,00</span>
+              </div>
+            </div>
+          </aside>
+        </section>
+        </section>
+
+        <section class="view" data-view="movements">
+          <section class="intro" aria-labelledby="movements-title">
+            <div>
+              <div class="eyebrow">
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7H14a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                </span>
+                Movimientos
+              </div>
+              <h1 id="movements-title">Todo el detalle, sin perder claridad.</h1>
+              <p>Una lista tranquila para revisar, filtrar y entender tus gastos recientes.</p>
+            </div>
+            <div class="period-card">
+              <span>Total del periodo</span>
+              <strong>624,80 EUR</strong>
+            </div>
+          </section>
+
+          <section class="view-grid">
+            <div class="panel pad">
+              <div class="toolbar">
+                <input class="search" type="search" placeholder="Buscar movimiento" aria-label="Buscar movimiento" />
+                <span class="chip">Este periodo</span>
+                <span class="chip">Todas</span>
+                <span class="chip">Mayor importe</span>
+              </div>
+              <div class="ledger-list">
+                <div class="ledger-item">
+                  <span class="expense-icon" style="background:#9a623a">☕</span>
+                  <div class="expense-main"><strong>Café de media mañana</strong><span class="ledger-meta">Hoy · Café y snacks · Nota rápida</span></div>
+                  <span class="amount">4,20 EUR</span>
+                </div>
+                <div class="ledger-item">
+                  <span class="expense-icon" style="background:#c86f3d">🍽</span>
+                  <div class="expense-main"><strong>Compra semanal</strong><span class="ledger-meta">Ayer · Comida · Supermercado</span></div>
+                  <span class="amount">46,80 EUR</span>
+                </div>
+                <div class="ledger-item">
+                  <span class="expense-icon" style="background:#487b9b">🚆</span>
+                  <div class="expense-main"><strong>Abono transporte</strong><span class="ledger-meta">6 jun · Transporte · Recurrente</span></div>
+                  <span class="amount">32,00 EUR</span>
+                </div>
+                <div class="ledger-item">
+                  <span class="expense-icon" style="background:#7c6fb0">↻</span>
+                  <div class="expense-main"><strong>Música mensual</strong><span class="ledger-meta">3 jun · Suscripciones</span></div>
+                  <span class="amount">10,99 EUR</span>
+                </div>
+                <div class="ledger-item">
+                  <span class="expense-icon" style="background:#b86a7a">🛍</span>
+                  <div class="expense-main"><strong>Camiseta básica</strong><span class="ledger-meta">1 jun · Compras</span></div>
+                  <span class="amount">24,90 EUR</span>
+                </div>
+              </div>
+            </div>
+
+            <aside class="panel pad side-note">
+              <div class="section-header">
+                <div>
+                  <h2>Resumen</h2>
+                  <span>Lectura rápida del periodo</span>
+                </div>
+              </div>
+              <div class="quiet-stat">
+                <span>Gasto medio diario</span>
+                <strong>29,75 EUR</strong>
+              </div>
+              <div class="quiet-stat">
+                <span>Mayor gasto</span>
+                <strong>46,80 EUR</strong>
+              </div>
+              <div class="soft-status">
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>
+                </span>
+                Ritmo estable
+              </div>
+              <p class="muted-note">No hay picos fuertes esta semana. El gasto se mantiene bastante repartido.</p>
+            </aside>
+          </section>
+        </section>
+
+        <section class="view" data-view="categories">
+          <section class="intro" aria-labelledby="categories-title">
+            <div>
+              <div class="eyebrow">
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M4 4h7v7H4z"></path><path d="M13 4h7v7h-7z"></path><path d="M4 13h7v7H4z"></path><path d="M13 13h7v7h-7z"></path></svg>
+                </span>
+                Categorías
+              </div>
+              <h1 id="categories-title">Tus hábitos agrupados con calma.</h1>
+              <p>Colores e iconos propios para reconocer rápido dónde se mueve tu dinero.</p>
+            </div>
+            <button class="button secondary" type="button">Nueva categoría</button>
+          </section>
+
+          <section class="category-grid">
+            <article class="category-card" style="--accent:#c86f3d">
+              <div class="category-card-top">
+                <span class="category-icon" style="background:#c86f3d">🍽</span>
+                <span class="amount">169 EUR</span>
+              </div>
+              <div>
+                <h3>Comida</h3>
+                <p>27% del gasto del periodo.</p>
+              </div>
+              <div class="progress"><span style="--width:72%"></span></div>
+            </article>
+            <article class="category-card" style="--accent:#9a623a">
+              <div class="category-card-top">
+                <span class="category-icon" style="background:#9a623a">☕</span>
+                <span class="amount">94 EUR</span>
+              </div>
+              <div>
+                <h3>Café y snacks</h3>
+                <p>Subió un poco esta semana.</p>
+              </div>
+              <div class="progress"><span style="--width:46%"></span></div>
+            </article>
+            <article class="category-card" style="--accent:#487b9b">
+              <div class="category-card-top">
+                <span class="category-icon" style="background:#487b9b">🚆</span>
+                <span class="amount">92 EUR</span>
+              </div>
+              <div>
+                <h3>Transporte</h3>
+                <p>Gasto estable y previsible.</p>
+              </div>
+              <div class="progress"><span style="--width:44%"></span></div>
+            </article>
+            <article class="category-card" style="--accent:#7c6fb0">
+              <div class="category-card-top">
+                <span class="category-icon" style="background:#7c6fb0">↻</span>
+                <span class="amount">80 EUR</span>
+              </div>
+              <div>
+                <h3>Suscripciones</h3>
+                <p>Pagos recurrentes del mes.</p>
+              </div>
+              <div class="progress"><span style="--width:38%"></span></div>
+            </article>
+            <article class="category-card" style="--accent:#4f9a83">
+              <div class="category-card-top">
+                <span class="category-icon" style="background:#4f9a83">♡</span>
+                <span class="amount">54 EUR</span>
+              </div>
+              <div>
+                <h3>Salud</h3>
+                <p>Cuidado personal y farmacia.</p>
+              </div>
+              <div class="progress"><span style="--width:28%"></span></div>
+            </article>
+            <article class="category-card" style="--accent:#b86a7a">
+              <div class="category-card-top">
+                <span class="category-icon" style="background:#b86a7a">🛍</span>
+                <span class="amount">42 EUR</span>
+              </div>
+              <div>
+                <h3>Compras</h3>
+                <p>Pequeñas compras puntuales.</p>
+              </div>
+              <div class="progress"><span style="--width:22%"></span></div>
+            </article>
+          </section>
+        </section>
+
+        <section class="view" data-view="statistics">
+          <section class="intro" aria-labelledby="statistics-title">
+            <div>
+              <div class="eyebrow">
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M3 3v18h18"></path><path d="m7 15 4-4 3 3 5-7"></path></svg>
+                </span>
+                Estadísticas
+              </div>
+              <h1 id="statistics-title">Estado del mes de un vistazo.</h1>
+              <p>Gráficas pensadas para entender ritmo, presupuesto y hábitos sin abrir una hoja de cálculo.</p>
+            </div>
+            <div class="period-card">
+              <span>Mes actual</span>
+              <strong>Junio 2026</strong>
+            </div>
+          </section>
+
+          <section class="stats-dashboard" aria-label="Estadísticas del mes">
+            <div class="stats-main-column">
+              <div class="panel pad">
+                <div class="section-header">
+                  <div>
+                    <h2>Ritmo acumulado</h2>
+                    <span>Gasto real frente al ritmo esperado</span>
+                  </div>
+                  <span class="chip">1 - 14 jun</span>
+                </div>
+                <div class="stats-line" aria-label="Gráfica de gasto acumulado mensual">
+                  <svg viewBox="0 0 720 340" role="img">
+                    <title>Gasto acumulado del mes frente al ritmo esperado</title>
+                    <path class="grid-line" d="M54 52H684"></path>
+                    <path class="grid-line" d="M54 128H684"></path>
+                    <path class="grid-line" d="M54 204H684"></path>
+                    <path class="axis-line" d="M54 280H684"></path>
+                    <text class="chart-label" x="54" y="314">1 jun</text>
+                    <text class="chart-label" x="334" y="314">7 jun</text>
+                    <text class="chart-label" x="638" y="314">14 jun</text>
+                    <path class="chart-area" d="M54 268 C88 260 122 251 154 238 C190 224 216 207 252 198 C292 188 314 162 354 154 C396 145 422 129 462 121 C514 110 554 87 606 77 C638 71 658 62 684 54 L684 280 L54 280Z"></path>
+                    <path class="expected-line" d="M54 268 C160 232 264 197 372 162 C478 127 582 92 684 58"></path>
+                    <path class="chart-line" d="M54 268 C88 260 122 251 154 238 C190 224 216 207 252 198 C292 188 314 162 354 154 C396 145 422 129 462 121 C514 110 554 87 606 77 C638 71 658 62 684 54"></path>
+                    <circle class="chart-dot" cx="54" cy="268" r="5"></circle>
+                    <circle class="chart-dot" cx="354" cy="154" r="5"></circle>
+                    <circle class="chart-dot" cx="684" cy="54" r="6"></circle>
+                    <text class="chart-label" x="566" y="38">624,80 EUR</text>
+                  </svg>
+                </div>
+                <div class="toolbar">
+                  <span class="chip">Real</span>
+                  <span class="chip">Ritmo esperado</span>
+                  <span class="chip">+18% vs objetivo</span>
+                </div>
+              </div>
+
+              <div class="panel pad stats-panel">
+                <div class="section-header">
+                  <div>
+                    <h2>Categorías que más pesan</h2>
+                    <span>Ranking del mes actual</span>
+                  </div>
+                </div>
+                <div class="stats-bars">
+                  <div class="stats-bar-row" style="--accent:#c86f3d">
+                    <strong>Comida</strong>
+                    <div class="stats-bar-track"><div class="stats-bar-fill" style="--width:78%"></div></div>
+                    <span class="amount">169 EUR</span>
+                  </div>
+                  <div class="stats-bar-row" style="--accent:#9a623a">
+                    <strong>Café</strong>
+                    <div class="stats-bar-track"><div class="stats-bar-fill" style="--width:44%"></div></div>
+                    <span class="amount">94 EUR</span>
+                  </div>
+                  <div class="stats-bar-row" style="--accent:#487b9b">
+                    <strong>Transporte</strong>
+                    <div class="stats-bar-track"><div class="stats-bar-fill" style="--width:43%"></div></div>
+                    <span class="amount">92 EUR</span>
+                  </div>
+                  <div class="stats-bar-row" style="--accent:#7c6fb0">
+                    <strong>Suscripciones</strong>
+                    <div class="stats-bar-track"><div class="stats-bar-fill" style="--width:37%"></div></div>
+                    <span class="amount">80 EUR</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="stats-side-column">
+              <div class="panel pad side-note">
+                <div class="section-header">
+                  <div>
+                    <h2>Estado del mes</h2>
+                    <span>Presupuesto y tendencia</span>
+                  </div>
+                </div>
+                <div class="budget-ring-wrap">
+                  <div class="budget-ring" aria-hidden="true">
+                    <div class="budget-ring-center">
+                      <strong>57%</strong>
+                      <span>usado</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="quiet-stat">
+                      <span>Gastado</span>
+                      <strong>624,80 EUR</strong>
+                    </div>
+                  </div>
+                </div>
+                <div class="stat-stack">
+                  <div class="quiet-stat">
+                    <span>Presupuesto mensual</span>
+                    <strong>1.100 EUR</strong>
+                  </div>
+                  <div class="quiet-stat">
+                    <span>Proyección de cierre</span>
+                    <strong>1.339 EUR</strong>
+                  </div>
+                  <div class="quiet-stat">
+                    <span>Margen esperado</span>
+                    <strong>-239 EUR</strong>
+                  </div>
+                </div>
+                <div class="stats-explain">
+                  <strong>Atención suave</strong>
+                  <span>Vas algo por encima del ritmo ideal. Reducir 15 EUR al día equilibraría el cierre.</span>
+                </div>
+              </div>
+
+              <div class="panel pad stats-panel">
+                <div class="section-header">
+                  <div>
+                    <h2>Días con más gasto</h2>
+                    <span>Últimos 7 días</span>
+                  </div>
+                </div>
+                <div class="day-bars" aria-label="Barras de gasto diario">
+                  <div class="day-bar"><div style="--height:42%"></div><strong>L</strong></div>
+                  <div class="day-bar"><div style="--height:72%"></div><strong>M</strong></div>
+                  <div class="day-bar"><div style="--height:36%"></div><strong>X</strong></div>
+                  <div class="day-bar"><div style="--height:88%"></div><strong>J</strong></div>
+                  <div class="day-bar"><div style="--height:58%"></div><strong>V</strong></div>
+                  <div class="day-bar"><div style="--height:31%"></div><strong>S</strong></div>
+                  <div class="day-bar"><div style="--height:49%"></div><strong>D</strong></div>
+                </div>
+              </div>
+            </aside>
+          </section>
+        </section>
+
+        <section class="view" data-view="settings">
+          <section class="intro" aria-labelledby="settings-title">
+            <div>
+              <div class="eyebrow">
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 1 0 12 8a3.5 3.5 0 0 0 0 7.5Z"></path><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.04.04a2 2 0 1 1-2.83 2.83l-.04-.04A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.05a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.88.34l-.04.04a2 2 0 1 1-2.83-2.83l.04-.04A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.05a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.88l-.04-.04a2 2 0 1 1 2.83-2.83l.04.04A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.05a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.88-.34l.04-.04a2 2 0 1 1 2.83 2.83l-.04.04A1.7 1.7 0 0 0 19.4 9c.21.6.78 1 1.55 1H21a2 2 0 1 1 0 4h-.05a1.7 1.7 0 0 0-1.55 1Z"></path></svg>
+                </span>
+                Ajustes
+              </div>
+              <h1 id="settings-title">Preferencias simples y datos tuyos.</h1>
+              <p>Lo justo para adaptar la app sin convertir los ajustes en otro panel pesado.</p>
+            </div>
+          </section>
+
+          <section class="settings-grid">
+            <div class="panel pad">
+              <div class="section-header">
+                <div>
+                  <h2>Periodo y privacidad</h2>
+                  <span>Base para calcular la vista principal</span>
+                </div>
+              </div>
+              <div class="settings-list">
+                <div class="setting-row">
+                  <div><strong>Día de nómina</strong><span>Usado para reiniciar el periodo.</span></div>
+                  <span class="chip">25 de cada mes</span>
+                </div>
+                <div class="setting-row">
+                  <div><strong>Datos locales</strong><span>La información se guarda en este dispositivo.</span></div>
+                  <div class="switch" aria-hidden="true"><span></span></div>
+                </div>
+                <div class="setting-row">
+                  <div><strong>Alertas suaves</strong><span>Avisos cercanos cuando cambia tu ritmo.</span></div>
+                  <div class="switch" aria-hidden="true"><span></span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel pad">
+              <div class="section-header">
+                <div>
+                  <h2>Importar y exportar</h2>
+                  <span>Control manual de tus datos</span>
+                </div>
+              </div>
+              <div class="import-box">
+                <strong>CSV de movimientos</strong>
+                <p class="muted-note">Exporta una copia o importa tus gastos desde otra herramienta.</p>
+                <div class="actions">
+                  <button class="button secondary" type="button">Importar</button>
+                  <button class="button secondary" type="button">Exportar</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <nav class="mobile-tabs" aria-label="Navegación móvil">
+      <button class="active" data-tab="home" type="button">Inicio</button>
+      <button data-tab="movements" type="button">Gastos</button>
+      <button data-tab="categories" type="button">Categorías</button>
+      <button data-tab="statistics" type="button">Estad.</button>
+      <button data-tab="settings" type="button">Ajustes</button>
+    </nav>
+
+    <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 id="modalTitle">Añadir gasto</h2>
+          <button class="button secondary icon-only" id="closeModal" type="button" aria-label="Cerrar">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            </span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="field">
+            <label for="amount">Importe</label>
+            <input id="amount" type="text" inputmode="decimal" placeholder="0,00 EUR" />
+          </div>
+          <div class="field">
+            <label>Categoría</label>
+            <div class="quick-cats" role="listbox" aria-label="Categorías">
+              <button class="quick-cat active" style="--cat:#9a623a" type="button">☕ Café</button>
+              <button class="quick-cat" style="--cat:#c86f3d" type="button">🍽 Comida</button>
+              <button class="quick-cat" style="--cat:#487b9b" type="button">🚆 Transporte</button>
+              <button class="quick-cat" style="--cat:#7c6fb0" type="button">↻ Suscripción</button>
+              <button class="quick-cat" style="--cat:#4f9a83" type="button">♡ Salud</button>
+              <button class="quick-cat" style="--cat:#b86a7a" type="button">🛍 Compras</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="date">Fecha</label>
+            <input id="date" type="date" value="2026-06-14" />
+          </div>
+          <div class="field">
+            <label for="description">Descripción</label>
+            <input id="description" type="text" placeholder="Ej. Café antes de trabajar" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="button secondary" id="cancelModal" type="button">Cancelar</button>
+          <button class="button primary" type="button">Guardar gasto</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const modal = document.getElementById("modal");
+      const openModal = document.getElementById("openModal");
+      const closeModal = document.getElementById("closeModal");
+      const cancelModal = document.getElementById("cancelModal");
+      const amount = document.getElementById("amount");
+      const tabButtons = document.querySelectorAll("[data-tab]");
+      const views = document.querySelectorAll("[data-view]");
+      const tabLinks = document.querySelectorAll("[data-open-tab]");
+
+      function setActiveTab(tabName) {
+        tabButtons.forEach((button) => {
+          button.classList.toggle("active", button.dataset.tab === tabName);
+        });
+
+        views.forEach((view) => {
+          view.classList.toggle("active", view.dataset.view === tabName);
+        });
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      tabButtons.forEach((button) => {
+        button.addEventListener("click", () => setActiveTab(button.dataset.tab));
+      });
+
+      tabLinks.forEach((button) => {
+        button.addEventListener("click", () => setActiveTab(button.dataset.openTab));
+      });
+
+      function showModal() {
+        modal.classList.add("open");
+        window.setTimeout(() => amount.focus(), 0);
+      }
+
+      function hideModal() {
+        modal.classList.remove("open");
+      }
+
+      openModal.addEventListener("click", showModal);
+      closeModal.addEventListener("click", hideModal);
+      cancelModal.addEventListener("click", hideModal);
+
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) hideModal();
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") hideModal();
+      });
+
+      document.querySelectorAll(".quick-cat").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll(".quick-cat").forEach((item) => item.classList.remove("active"));
+          button.classList.add("active");
+        });
+      });
+    </script>
+  </body>
+</html>
