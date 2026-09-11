@@ -1,0 +1,61 @@
+<section class="available-panel panel" aria-labelledby="available-title">
+  <div class="available-main">
+    <h2 id="available-title">Cuánto queda</h2>
+    <p class="metric-name">Disponible</p>
+    <p class="available-value" [class.is-negative]="summary().available < 0">
+      {{ summary().available | money }}
+    </p>
+    <p class="available-context">
+      para el resto del ciclo, después de tus reservas y gastos registrados.
+    </p>
+    <div class="available-actions">
+      <button class="button button-primary" type="button" (click)="addExpense.emit()">
+        <svg lucidePlus class="button-icon" size="17" strokeWidth="1.8" aria-hidden="true"></svg>
+        Añadir gasto
+      </button>
+      <span class="quiet-status">
+        <svg lucideCircleCheck size="16" strokeWidth="1.8" aria-hidden="true"></svg>
+        {{ summary().spent | money }} gastados
+      </span>
+    </div>
+  </div>
+
+  <div class="available-breakdown">
+    <div class="breakdown-heading">
+      <h3>Base utilizable</h3>
+      <strong>{{ summary().usableBase | money }}</strong>
+    </div>
+    <dl class="breakdown-list">
+      <div>
+        <dt>Nómina</dt>
+        <dd>{{ summary().salary | money }}</dd>
+      </div>
+      <div>
+        <dt>Gastos fijos</dt>
+        <dd>−{{ summary().fixed | money }}</dd>
+      </div>
+      <div>
+        <dt>Ahorro reservado</dt>
+        <dd>−{{ summary().savings | money }}</dd>
+      </div>
+      <div>
+        <dt>Otros compromisos</dt>
+        <dd>−{{ summary().commitments | money }}</dd>
+      </div>
+      <div class="breakdown-total">
+        <dt>Gasto del ciclo</dt>
+        <dd>−{{ summary().spent | money }}</dd>
+      </div>
+    </dl>
+    <dl class="savings-snapshot" aria-label="Resumen de ahorro">
+      <div class="savings-total">
+        <dt>Ahorro acumulado</dt>
+        <dd>{{ summary().accumulatedSavings | money }}</dd>
+      </div>
+      <div class="savings-current">
+        <dt>Reservado este ciclo</dt>
+        <dd>+{{ summary().savings | money }}</dd>
+      </div>
+    </dl>
+  </div>
+</section>

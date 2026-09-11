@@ -1,0 +1,109 @@
+<form class="settings-form panel" (submit)="$event.preventDefault(); saved.emit()" novalidate>
+  <header class="settings-form-heading">
+    <div>
+      <h2>Las reglas de este ciclo</h2>
+      <p>Los importes se aplican al ciclo visible y recalculan el resumen completo.</p>
+    </div>
+    <span class="settings-session-note">Sesión local</span>
+  </header>
+
+  <fieldset class="settings-group">
+    <legend>Ciclo e ingreso</legend>
+    <p class="settings-group-help">
+      Usa las fechas entre las que quieres medir el ritmo y la entrada que sostiene ese periodo.
+    </p>
+    <div class="settings-fields settings-cycle-fields">
+      <app-form-field
+        [control]="form().controls.salary"
+        label="Nómina o ingreso principal"
+        suffix="EUR"
+        [invalid]="!!(error()?.field === 'salary')"
+        [describedBy]="error()?.message ? 'settings-error' : null"
+      />
+      <app-form-field
+        [control]="form().controls.start"
+        label="Comienzo"
+        type="date"
+        [invalid]="!!(error()?.field === 'dates')"
+        [describedBy]="error()?.message ? 'settings-error' : null"
+      />
+      <app-form-field
+        [control]="form().controls.end"
+        label="Final"
+        type="date"
+        [invalid]="!!(error()?.field === 'dates')"
+        [describedBy]="error()?.message ? 'settings-error' : null"
+      />
+    </div>
+  </fieldset>
+
+  <fieldset class="settings-group">
+    <legend>Reservas antes del gasto</legend>
+    <p class="settings-group-help">
+      Separa lo que ya tiene destino para que el disponible no prometa más de lo que realmente
+      queda.
+    </p>
+    <div class="settings-fields settings-reserve-fields">
+      <app-form-field
+        [control]="form().controls.fixed"
+        label="Gastos fijos"
+        suffix="EUR"
+        [invalid]="!!(error()?.field === 'fixed')"
+        [describedBy]="error()?.message ? 'settings-error' : null"
+      />
+      <app-form-field
+        [control]="form().controls.savings"
+        label="Ahorro reservado"
+        suffix="EUR"
+        [invalid]="!!(error()?.field === 'savings')"
+        [describedBy]="error()?.message ? 'settings-error' : null"
+      />
+      <app-form-field
+        [control]="form().controls.commitments"
+        label="Otros compromisos"
+        suffix="EUR"
+        [invalid]="!!(error()?.field === 'commitments')"
+        [describedBy]="error()?.message ? 'settings-error' : null"
+      />
+    </div>
+  </fieldset>
+
+  @if (error()?.message) {
+    <p id="settings-error" class="form-error settings-error" role="alert">
+      <svg lucideCircleAlert size="16" strokeWidth="1.8" aria-hidden="true"></svg>
+      {{ error()?.message }} Revisa el dato y vuelve a guardar.
+    </p>
+  }
+
+  <footer class="settings-actions">
+    <span class="settings-draft-state" [class.is-dirty]="dirty()">
+      @if (dirty()) {
+        <svg lucideCircleAlert size="16" strokeWidth="1.8" aria-hidden="true"></svg>
+        Aún no se han aplicado estos cambios.
+      } @else {
+        <svg lucideCircleCheck size="16" strokeWidth="1.8" aria-hidden="true"></svg>
+        El resumen refleja estos ajustes.
+      }
+    </span>
+    <span class="settings-action-buttons">
+      <button
+        class="button button-secondary"
+        type="button"
+        [disabled]="!dirty()"
+        (click)="resetRequested.emit()"
+      >
+        Deshacer
+      </button>
+      <button class="button button-primary" type="submit" [disabled]="!dirty()">
+        <svg
+          lucideCircleCheck
+          class="button-icon"
+          size="17"
+          strokeWidth="1.8"
+          aria-hidden="true"
+        ></svg>
+        Guardar ajustes
+      </button>
+    </span>
+  </footer>
+</form>

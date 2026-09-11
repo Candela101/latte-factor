@@ -1,0 +1,28 @@
+<aside class="category-reading" aria-labelledby="category-reading-title">
+  <h2 id="category-reading-title">Una lectura breve</h2>
+  @if (leadingCategory()?.count) {
+    <p class="category-reading-lead">
+      <strong>{{ leadingCategory()?.name }}</strong> es la categoría con más peso ahora. Suma
+      {{ leadingCategory()?.amount ?? 0 | money }} en
+      {{ leadingCategory()?.count }}
+      {{ leadingCategory()?.count === 1 ? 'movimiento' : 'movimientos' }}.
+    </p>
+    <ol class="category-ranking" aria-label="Categorías con más gasto">
+      @for (category of categoryTotals().slice(0, 3); track category.key; let index = $index) {
+        <li>
+          <span>{{ index + 1 }}</span>
+          <strong>{{ category.name }}</strong>
+          <span>{{ category.amount | money }}</span>
+        </li>
+      }
+    </ol>
+  } @else {
+    <p class="category-reading-lead">
+      Cuando registres movimientos, aquí verás qué categorías explican mejor el ciclo.
+    </p>
+  }
+  <p class="category-reading-note">
+    “{{ fallbackName() }}” queda siempre disponible como destino seguro al ordenar o eliminar una
+    categoría.
+  </p>
+</aside>

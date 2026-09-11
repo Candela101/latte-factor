@@ -1,0 +1,74 @@
+<div class="movement-toolbar" role="search" aria-label="Filtrar movimientos">
+  <label class="movement-search">
+    <span class="visually-hidden">Buscar movimientos</span>
+    <svg lucideSearch size="17" strokeWidth="1.8" aria-hidden="true"></svg>
+    <input
+      type="search"
+      placeholder="Buscar por descripción o categoría"
+      aria-describedby="movement-results"
+      [formControl]="searchControl()"
+    />
+  </label>
+  <div class="select-control" [class.is-open]="openMenu() === 'category'">
+    <button
+      id="movement-category-trigger"
+      class="select-control-trigger"
+      type="button"
+      aria-haspopup="listbox"
+      aria-controls="movement-category-options"
+      aria-describedby="movement-results"
+      [attr.aria-expanded]="openMenu() === 'category'"
+      [attr.aria-label]="'Categoría: ' + categoryLabel()"
+      (click)="toggle.emit('category')"
+      (keydown)="triggerKeydown.emit({ event: $event, menu: 'category' })"
+    >
+      <svg
+        lucideTags
+        class="select-control-leading"
+        size="17"
+        strokeWidth="1.7"
+        aria-hidden="true"
+      ></svg>
+      <span class="select-control-label">Categoría</span>
+      <span class="select-control-value">{{ categoryLabel() }}</span>
+      <svg
+        lucideChevronDown
+        class="select-control-chevron"
+        size="16"
+        strokeWidth="1.7"
+        aria-hidden="true"
+      ></svg>
+    </button>
+  </div>
+  <div class="select-control" [class.is-open]="openMenu() === 'sort'">
+    <button
+      id="movement-sort-trigger"
+      class="select-control-trigger"
+      type="button"
+      aria-haspopup="listbox"
+      aria-controls="movement-sort-options"
+      aria-describedby="movement-results"
+      [attr.aria-expanded]="openMenu() === 'sort'"
+      [attr.aria-label]="'Orden: ' + sortLabel()"
+      (click)="toggle.emit('sort')"
+      (keydown)="triggerKeydown.emit({ event: $event, menu: 'sort' })"
+    >
+      <svg
+        lucideList
+        class="select-control-leading"
+        size="17"
+        strokeWidth="1.7"
+        aria-hidden="true"
+      ></svg>
+      <span class="select-control-label">Orden</span>
+      <span class="select-control-value">{{ sortLabel() }}</span>
+      <svg
+        lucideChevronDown
+        class="select-control-chevron"
+        size="16"
+        strokeWidth="1.7"
+        aria-hidden="true"
+      ></svg>
+    </button>
+  </div>
+</div>

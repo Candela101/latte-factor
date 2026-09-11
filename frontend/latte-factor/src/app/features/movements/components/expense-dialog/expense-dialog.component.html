@@ -1,0 +1,81 @@
+<app-dialog
+  [title]="expense() ? 'Editar movimiento' : 'Añadir gasto'"
+  titleId="expense-dialog-title"
+  (closed)="closed.emit()"
+  ><form class="expense-form" (submit)="$event.preventDefault(); saveExpense()" novalidate>
+    <label class="field amount-field">
+      <span>Importe <b aria-hidden="true">*</b></span>
+      <span class="input-with-suffix">
+        <input
+          data-dialog-initial
+          #amountField
+          type="text"
+          inputmode="decimal"
+          placeholder="0,00"
+          autocomplete="off"
+          [formControl]="form.controls.amount"
+          [attr.aria-invalid]="formError() ? 'true' : null"
+          [attr.aria-describedby]="'amount-help' + (formError() ? ' expense-error' : '')"
+        />
+        <span aria-hidden="true">EUR</span>
+      </span>
+      <small id="amount-help">Usa coma o punto para los decimales.</small>
+    </label>
+
+    <fieldset class="category-fieldset">
+      <legend>Categoría <b aria-hidden="true">*</b></legend>
+      <div class="quick-categories">
+        @for (category of categories(); track category.key) {
+          <button
+            type="button"
+            class="quick-category"
+            [class.selected]="form.controls.category.value === category.key"
+            [attr.aria-pressed]="form.controls.category.value === category.key"
+            (click)="form.controls.category.setValue(category.key)"
+          >
+            <app-category-icon [icon]="category.iconKey" />
+            <span>{{ category.name }}</span>
+          </button>
+        }
+      </div>
+    </fieldset>
+
+    <label class="field">
+      <span>Fecha <b aria-hidden="true">*</b></span>
+      <input type="date" [formControl]="form.controls.date" />
+    </label>
+
+    <label class="field">
+      <span>Descripción <em>opcional</em></span>
+      <input
+        type="text"
+        maxlength="80"
+        placeholder="Ej. Café antes de trabajar"
+        [formControl]="form.controls.description"
+      />
+    </label>
+
+    @if (formError()) {
+      <p id="expense-error" class="form-error" role="alert">
+        <svg lucideCircleAlert size="16" strokeWidth="1.8" aria-hidden="true"></svg>
+        {{ formError() }}
+      </p>
+    }
+
+    <footer class="dialog-actions">
+      <button class="button button-secondary" type="button" (click)="closed.emit()">
+        Cancelar
+      </button>
+      <button class="button button-primary" type="submit">
+        <svg
+          lucideCircleCheck
+          class="button-icon"
+          size="17"
+          strokeWidth="1.8"
+          aria-hidden="true"
+        ></svg>
+        {{ !expense() ? 'Guardar gasto' : 'Guardar cambios' }}
+      </button>
+    </footer>
+  </form></app-dialog
+>

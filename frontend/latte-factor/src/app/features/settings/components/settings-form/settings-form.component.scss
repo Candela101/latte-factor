@@ -1,0 +1,143 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.settings-form {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.settings-form-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 28px 22px;
+}
+
+.settings-form-heading h2 {
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.settings-form-heading p {
+  max-width: 520px;
+  margin-top: 7px;
+  color: var(--ink-secondary);
+  font-size: 13px;
+}
+
+.settings-session-note {
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.settings-group {
+  min-width: 0;
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 24px 28px 28px;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.settings-group legend {
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.settings-group-help {
+  max-width: 600px;
+  margin-top: -11px;
+  color: var(--ink-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.settings-fields {
+  display: grid;
+  gap: 14px;
+}
+
+.settings-cycle-fields,
+.settings-reserve-fields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.settings-error {
+  margin: 0 28px;
+}
+
+.settings-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 28px;
+  border-top: 1px solid var(--hairline);
+  background: var(--bone);
+}
+
+.settings-draft-state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-secondary);
+  font-size: 11px;
+}
+
+.settings-draft-state.is-dirty {
+  color: var(--ink);
+}
+
+.settings-action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.settings-action-buttons .button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+@media (max-width: 720px) {
+  .settings-form-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 11px;
+    padding: 22px 18px 19px;
+  }
+  .settings-group {
+    padding: 22px 18px 24px;
+  }
+  .settings-cycle-fields,
+  .settings-reserve-fields {
+    grid-template-columns: 1fr;
+  }
+  .settings-error {
+    margin-inline: 18px;
+  }
+  .settings-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 15px;
+    padding: 18px;
+  }
+  .settings-action-buttons {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  }
+  .settings-action-buttons .button {
+    width: 100%;
+    padding-inline: 12px;
+  }
+}

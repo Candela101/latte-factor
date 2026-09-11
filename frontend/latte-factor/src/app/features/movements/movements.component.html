@@ -1,0 +1,85 @@
+<section id="movimientos" class="movements-view" aria-labelledby="movements-title">
+  <header class="movements-intro">
+    <div>
+      <h1 id="movements-title" tabindex="-1">Tus movimientos, en orden.</h1>
+      <p>
+        Revisa cada gasto del ciclo, encuentra lo que buscas y corrige cualquier detalle sin perder
+        la perspectiva.
+      </p>
+    </div>
+    <div class="movements-intro-actions">
+      <span class="cycle-caption">
+        <span class="mono-label">Ciclo actual</span>
+        <strong
+          >{{ store.cycleStart() | cycleDate: store.demoToday }} –
+          {{ store.cycleEnd() | cycleDate: store.demoToday }}</strong
+        >
+      </span>
+      <button class="button button-primary" type="button" (click)="addExpense.emit()">
+        <svg lucidePlus class="button-icon" size="17" strokeWidth="1.8" aria-hidden="true"></svg>
+        Añadir gasto
+      </button>
+    </div>
+  </header>
+
+  <section class="movement-overview" aria-label="Resumen de los movimientos visibles">
+    <div class="movement-total">
+      <span>{{ filtersActive() ? 'Gasto visible' : 'Gasto del ciclo' }}</span>
+      <strong>{{ filteredTotal() | money }}</strong>
+    </div>
+    <dl class="movement-stats">
+      <div>
+        <dt>Movimientos</dt>
+        <dd>{{ filteredExpenses().length }}</dd>
+      </div>
+      <div>
+        <dt>Promedio</dt>
+        <dd>{{ filteredAverage() | money }}</dd>
+      </div>
+      <div>
+        <dt>{{ filtersActive() ? 'Del gasto del ciclo' : 'Días con gasto' }}</dt>
+        <dd>
+          @if (filtersActive()) {
+            {{ store.spent() ? ((filteredTotal() / store.spent()) * 100 | percent) : '0%' }}
+          } @else {
+            {{ groupedExpenses().length }}
+          }
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <app-movement-ledger
+    [groups]="groupedExpenses()"
+    [today]="store.demoToday"
+    [resultSummary]="movementResultSummary()"
+    [filtersActive]="filtersActive()"
+    [pendingDeleteId]="pendingDeleteId()"
+    (addExpense)="addExpense.emit()"
+    (editExpense)="editExpense.emit($event)"
+    (clearFilters)="clearMovementFilters()"
+    (deleteRequested)="requestDelete($event)"
+    (deleteConfirmed)="confirmDelete($event)"
+    (deleteCancelled)="cancelDelete()"
+    ><app-movement-toolbar
+      [searchControl]="searchControl"
+      [categoryLabel]="movementCategoryLabel()"
+      [sortLabel]="movementSortLabel()"
+      [openMenu]="movementMenu()"
+      (toggle)="toggleMovementMenu($event)"
+      (triggerKeydown)="onMovementTriggerKeydown($event.event, $event.menu)"
+  /></app-movement-ledger>
+
+  @if (movementMenu(); as menu) {
+    <app-select-menu
+      [menuId]="'movement-' + menu + '-options'"
+      [label]="menu === 'category' ? 'Categoría' : 'Orden'"
+      [group]="menu"
+      [options]="menu === 'category' ? categoryOptions() : sortOptions"
+      [selected]="menu === 'category' ? movementCategory() : movementSort()"
+      [position]="movementMenuPosition()"
+      (selectedChange)="selectFilter(menu, $event)"
+      (closed)="closeMovementMenu($event)"
+    />
+  }
+</section>

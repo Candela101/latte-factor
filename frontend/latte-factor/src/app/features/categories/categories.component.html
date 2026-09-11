@@ -1,0 +1,76 @@
+<section id="categorias" class="category-view" aria-labelledby="category-page-title">
+  <header class="category-intro">
+    <div>
+      <h1 id="category-page-title" tabindex="-1">Cada gasto, en su lugar.</h1>
+      <p>
+        Mira qué partes sostienen tu ciclo y mantén tus categorías claras, sin convertirlas en
+        contabilidad.
+      </p>
+    </div>
+    <div class="category-intro-actions">
+      <span class="cycle-caption">
+        <span class="mono-label">Ciclo actual</span>
+        <strong
+          >{{ store.cycleStart() | cycleDate: store.demoToday }} –
+          {{ store.cycleEnd() | cycleDate: store.demoToday }}</strong
+        >
+      </span>
+      <button class="button button-primary" type="button" (click)="openCategoryDialog()">
+        <svg lucidePlus class="button-icon" size="17" strokeWidth="1.8" aria-hidden="true"></svg>
+        Nueva categoría
+      </button>
+    </div>
+  </header>
+
+  <div class="category-statement" aria-label="Resumen de categorías del ciclo">
+    @if (store.leadingCategory()?.count) {
+      <p>
+        <strong>{{ store.leadingCategory()?.name }}</strong> reúne
+        {{ store.leadingCategory()?.share ?? 0 | percent }} de tu gasto este ciclo.
+      </p>
+    } @else {
+      <p>Tus categorías están listas para el primer gasto del ciclo.</p>
+    }
+    <dl>
+      <div>
+        <dt>En uso</dt>
+        <dd>{{ store.activeCategoryCount() }}</dd>
+      </div>
+      <div>
+        <dt>Sin movimientos</dt>
+        <dd>{{ store.unusedCategoryCount() }}</dd>
+      </div>
+      <div>
+        <dt>Gasto clasificado</dt>
+        <dd>{{ store.spent() | money }}</dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="category-workspace">
+    <app-category-directory
+      [categories]="store.categoryInsights()"
+      [pendingDeleteKey]="pendingCategoryDeleteKey()"
+      [fallbackName]="store.categoryName('other')"
+      [today]="store.demoToday"
+      (addExpense)="addExpense.emit()"
+      (editCategory)="openCategoryDialog($event)"
+      (deleteRequested)="requestCategoryDelete($event)"
+      (deleteConfirmed)="confirmCategoryDelete($event)"
+      (deleteCancelled)="cancelCategoryDelete()"
+    />
+
+    <app-category-insights
+      [categories]="store.categoryInsights()"
+      [fallbackName]="store.categoryName('other')"
+    />
+  </div>
+</section>
+@if (categoryDialogOpen()) {
+  <app-category-dialog
+    [category]="editingCategory()"
+    [error]="categoryFormError()"
+    (saved)="saveCategory($event)"
+    (closed)="categoryDialogOpen.set(false)"
+  />
+}

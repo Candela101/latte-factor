@@ -1,0 +1,112 @@
+<section class="category-directory panel" aria-labelledby="category-directory-title">
+  <header class="category-directory-heading">
+    <div>
+      <h2 id="category-directory-title" tabindex="-1">Tu índice de categorías</h2>
+      <p>{{ categories().length }} categorías disponibles al registrar un gasto.</p>
+    </div>
+    <button class="text-button" type="button" (click)="addExpense.emit()">
+      Registrar un gasto
+    </button>
+  </header>
+
+  @if (categories().length) {
+    <ul class="category-directory-list">
+      @for (category of categories(); track category.key) {
+        <li
+          class="category-directory-row"
+          [class.is-confirming]="pendingDeleteKey() === category.key"
+          [attr.data-category-key]="category.key"
+        >
+          <span class="directory-icon" aria-hidden="true">
+            <app-category-icon [icon]="category.iconKey" />
+          </span>
+          <span class="directory-copy">
+            <strong>{{ category.name }}</strong>
+            @if (category.count) {
+              <span>
+                {{ category.count }}
+                {{ category.count === 1 ? 'movimiento' : 'movimientos' }} · último
+                {{ category.latest | cycleDate: today() }}
+              </span>
+            } @else {
+              <span>Sin movimientos todavía</span>
+            }
+          </span>
+          <span class="directory-measure">
+            <strong>{{ category.amount | money }}</strong>
+            <span>{{ category.share | percent }}</span>
+          </span>
+          <span class="directory-bar" aria-hidden="true">
+            <span [style.transform]="'scaleX(' + category.share / 100 + ')'"></span>
+          </span>
+
+          @if (pendingDeleteKey() === category.key) {
+            <span
+              class="category-delete-confirmation"
+              role="status"
+              aria-live="polite"
+              [attr.aria-label]="'Confirmar eliminación de ' + category.name"
+            >
+              <span>
+                {{
+                  category.count
+                    ? 'Sus movimientos pasarán a ' + fallbackName() + '.'
+                    : 'No tiene movimientos.'
+                }}
+              </span>
+              <button
+                type="button"
+                data-category-confirm-delete
+                [attr.aria-label]="'Eliminar ' + category.name + ' definitivamente'"
+                (click)="deleteConfirmed.emit(category)"
+              >
+                Eliminar
+              </button>
+              <button
+                type="button"
+                [attr.aria-label]="'Conservar ' + category.name"
+                (click)="deleteCancelled.emit()"
+              >
+                Conservar
+              </button>
+            </span>
+          } @else {
+            <span class="directory-actions">
+              <button
+                class="icon-button compact-icon-button"
+                type="button"
+                [attr.aria-label]="'Editar categoría ' + category.name"
+                (click)="editCategory.emit(category)"
+              >
+                <svg lucidePencil size="15" strokeWidth="1.8" aria-hidden="true"></svg>
+              </button>
+              <button
+                class="icon-button compact-icon-button"
+                type="button"
+                data-category-delete-trigger
+                [disabled]="category.key === 'other'"
+                [attr.aria-label]="
+                  category.key === 'other'
+                    ? 'La categoría Otros no se puede eliminar'
+                    : 'Eliminar categoría ' + category.name
+                "
+                (click)="deleteRequested.emit(category)"
+              >
+                <svg lucideTrash2 size="15" strokeWidth="1.8" aria-hidden="true"></svg>
+              </button>
+            </span>
+          }
+        </li>
+      }
+    </ul>
+  } @else {
+    <div class="category-directory-empty">
+      <svg lucideTags size="23" strokeWidth="1.7" aria-hidden="true"></svg>
+      <h3>Empieza con una categoría que te resulte natural.</h3>
+      <p>Podrás cambiarla después sin perder ningún movimiento.</p>
+      <button class="button button-primary" type="button" (click)="editCategory.emit(null)">
+        Crear categoría
+      </button>
+    </div>
+  }
+</section>

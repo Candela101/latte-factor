@@ -1,0 +1,45 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.app-frame {
+  min-height: 100vh;
+  padding: 0 32px 64px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 50;
+  top: 12px;
+  left: 16px;
+  transform: translateY(-160%);
+  padding: 8px 12px;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--bone);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.main-content {
+  width: min(100%, 1240px);
+  margin: 0 auto;
+}
+
+@media (max-width: 980px) {
+  .app-frame {
+    padding-inline: 22px;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-frame {
+    padding: 0 14px 84px;
+  }
+}

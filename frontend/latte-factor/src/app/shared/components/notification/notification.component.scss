@@ -1,0 +1,121 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.save-message {
+  position: fixed;
+  z-index: 30;
+  right: 24px;
+  bottom: 24px;
+  width: min(390px, calc(100vw - 48px));
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 32px;
+  align-items: start;
+  gap: 11px;
+  padding: 12px 10px 12px 12px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 14px;
+  background: var(--bone-lift);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 8px 20px rgba(29, 26, 22, 0.08);
+  color: var(--ink);
+  font-size: 13px;
+  animation: notification-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.save-message-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--hairline);
+  border-radius: 9px;
+  background: var(--bone);
+  color: var(--cognac);
+}
+
+.save-message-copy {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  padding-top: 1px;
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+}
+
+.save-message-source {
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  line-height: 1;
+  text-transform: uppercase;
+  transition: color 140ms ease;
+}
+
+.save-message.is-paused .save-message-source {
+  color: var(--cognac-text);
+}
+
+.save-message-close {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  opacity: 0;
+  transform: scale(0.92);
+  pointer-events: none;
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease,
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.save-message:hover .save-message-close,
+.save-message:focus-within .save-message-close {
+  border-color: var(--hairline);
+  background: var(--bone-deep);
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.save-message-close:hover,
+.save-message-close:focus-visible {
+  border-color: rgba(163, 88, 40, 0.3);
+  background: var(--cognac-soft);
+  color: var(--cognac-text);
+}
+
+.save-message.is-closing {
+  pointer-events: none;
+  animation: notification-out 180ms ease-in forwards;
+}
+
+@media (max-width: 720px) {
+  .save-message {
+    right: 14px;
+    bottom: 77px;
+    width: calc(100vw - 28px);
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .save-message-close {
+    border-color: var(--hairline);
+    background: var(--bone-deep);
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+  }
+}

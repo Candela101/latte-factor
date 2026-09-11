@@ -1,0 +1,57 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.expense-form {
+  display: grid;
+  gap: 17px;
+  padding: 24px;
+}
+
+.amount-field input {
+  min-height: 53px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+}
+
+.quick-categories {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.quick-category {
+  min-height: 65px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 5px;
+  border: 1px solid var(--hairline);
+  border-radius: 7px;
+  padding: 6px;
+  background: var(--bone);
+  color: var(--ink-secondary);
+  font-size: 11px;
+  text-align: center;
+}
+
+.quick-category:hover,
+.quick-category.selected {
+  border-color: var(--cognac);
+  background: var(--cognac-soft);
+  color: var(--ink);
+}
+
+.quick-category.selected {
+  box-shadow: inset 0 -2px 0 var(--cognac);
+}
+
+@media (max-width: 720px) {
+  .expense-form {
+    padding-inline: 18px;
+  }
+  .quick-categories {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

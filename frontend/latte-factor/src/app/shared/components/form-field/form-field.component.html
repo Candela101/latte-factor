@@ -1,0 +1,16 @@
+<label class="field"
+  ><span>{{ label() }}</span
+  ><span [class.input-with-suffix]="suffix()"
+    ><input
+      [type]="type()"
+      [attr.inputmode]="type() === 'text' ? 'decimal' : null"
+      [formControl]="control()"
+      autocomplete="off"
+      [attr.aria-invalid]="invalid() ? 'true' : null"
+      [attr.aria-describedby]="describedBy()"
+    />
+    @if (suffix()) {
+      <span aria-hidden="true">{{ suffix() }}</span>
+    }
+  </span></label
+>

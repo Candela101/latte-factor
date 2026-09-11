@@ -1,0 +1,31 @@
+<div class="dialog-backdrop" role="presentation" (click)="close()">
+  <section
+    [class.category-dialog]="wide()"
+    [class.expense-dialog]="!wide()"
+    role="dialog"
+    tabindex="-1"
+    aria-modal="true"
+    [attr.aria-labelledby]="titleId()"
+    [attr.aria-busy]="busy()"
+    (click)="$event.stopPropagation()"
+  >
+    <header class="dialog-header">
+      <div>
+        <h2 [id]="titleId()">{{ title() }}</h2>
+        @if (description()) {
+          <p>{{ description() }}</p>
+        }
+      </div>
+      <button
+        class="icon-button"
+        type="button"
+        aria-label="Cerrar diálogo"
+        [disabled]="busy()"
+        (click)="close()"
+      >
+        <svg lucideX size="19" strokeWidth="1.8" aria-hidden="true"></svg>
+      </button>
+    </header>
+    <ng-content />
+  </section>
+</div>

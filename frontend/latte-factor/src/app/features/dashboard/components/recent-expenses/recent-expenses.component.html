@@ -1,0 +1,35 @@
+<aside id="movimientos" class="recent-panel panel" aria-labelledby="recent-title">
+  <div class="section-heading compact-heading">
+    <div>
+      <h2 id="recent-title">Lo más reciente</h2>
+    </div>
+    <div class="section-meta">
+      <span class="section-note">{{ count() }} en el ciclo</span>
+      <button class="text-button" type="button" (click)="navigate.emit('movements')">
+        Ver movimientos
+      </button>
+    </div>
+  </div>
+
+  @if (expenses().length) {
+    <ul class="movement-list">
+      @for (expense of expenses(); track expense.id) {
+        <li class="movement-row">
+          <span class="movement-icon" aria-hidden="true">
+            <app-category-icon [icon]="expense.iconKey" />
+          </span>
+          <span class="movement-copy">
+            <strong>{{ expense.description }}</strong>
+            <span>{{ expense.categoryName }} · {{ expense.date | cycleDate: today() }}</span>
+          </span>
+          <span class="movement-amount">−{{ expense.amount | money }}</span>
+        </li>
+      }
+    </ul>
+  } @else {
+    <div class="empty-state compact-empty">
+      <p>Aquí aparecerán tus movimientos recientes.</p>
+      <button class="text-button" type="button" (click)="addExpense.emit()">Añadir gasto</button>
+    </div>
+  }
+</aside>

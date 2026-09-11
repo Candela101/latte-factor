@@ -1,0 +1,98 @@
+<section class="movement-ledger panel" aria-labelledby="ledger-title">
+  <header class="ledger-heading">
+    <div>
+      <h2 id="ledger-title" tabindex="-1">Detalle del ciclo</h2>
+      <p id="movement-results" role="status" aria-live="polite" aria-atomic="true">
+        {{ resultSummary() }}
+      </p>
+    </div>
+    @if (filtersActive()) {
+      <button class="text-button" type="button" (click)="clearFilters.emit()">
+        Limpiar filtros
+      </button>
+    }
+  </header>
+
+  <ng-content />
+
+  @if (groups().length) {
+    <div class="ledger-groups">
+      @for (group of groups(); track group.date) {
+        <section class="ledger-day" [attr.aria-labelledby]="'day-' + group.date">
+          <header class="ledger-day-heading">
+            <h3 [id]="'day-' + group.date">{{ group.date | cycleDate: today() : true }}</h3>
+            <span>{{ group.total | money }}</span>
+          </header>
+          <ul class="ledger-list">
+            @for (expense of group.expenses; track expense.id) {
+              <li class="ledger-row" [class.is-confirming]="pendingDeleteId() === expense.id">
+                <span class="ledger-icon" aria-hidden="true">
+                  <app-category-icon [icon]="expense.iconKey" />
+                </span>
+                <span class="ledger-copy">
+                  <strong>{{ expense.description }}</strong>
+                  <span>{{ expense.categoryName }}</span>
+                </span>
+                <strong class="ledger-amount">−{{ expense.amount | money }}</strong>
+
+                @if (pendingDeleteId() === expense.id) {
+                  <span class="delete-confirmation">
+                    <span>¿Eliminar?</span>
+                    <button
+                      type="button"
+                      [attr.data-confirm-delete]="expense.id"
+                      (click)="deleteConfirmed.emit(expense)"
+                    >
+                      Sí
+                    </button>
+                    <button type="button" (click)="deleteCancelled.emit()">No</button>
+                  </span>
+                } @else {
+                  <span class="ledger-actions">
+                    <button
+                      class="icon-button compact-icon-button"
+                      type="button"
+                      [attr.aria-label]="'Editar ' + expense.description"
+                      (click)="editExpense.emit(expense)"
+                    >
+                      <svg lucidePencil size="15" strokeWidth="1.8" aria-hidden="true"></svg>
+                    </button>
+                    <button
+                      class="icon-button compact-icon-button"
+                      type="button"
+                      [attr.data-delete-trigger]="expense.id"
+                      [attr.aria-label]="'Eliminar ' + expense.description"
+                      (click)="deleteRequested.emit(expense.id)"
+                    >
+                      <svg lucideTrash2 size="15" strokeWidth="1.8" aria-hidden="true"></svg>
+                    </button>
+                  </span>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+  } @else {
+    <div class="movement-empty">
+      <span class="movement-empty-mark" aria-hidden="true">
+        <svg lucideSearch size="22" strokeWidth="1.7"></svg>
+      </span>
+      @if (filtersActive()) {
+        <h3>No hay movimientos que coincidan.</h3>
+        <p>Prueba con otra descripción o vuelve a ver todas las categorías.</p>
+        <button class="button button-secondary" type="button" (click)="clearFilters.emit()">
+          Ver todos los movimientos
+        </button>
+      } @else {
+        <h3>Tu ciclo aún está en blanco.</h3>
+        <p>Añade el primer gasto y aparecerá aquí, ordenado por fecha.</p>
+        <button class="button button-primary" type="button" (click)="addExpense.emit()">
+          <svg lucidePlus size="17" strokeWidth="1.8" aria-hidden="true"></svg>
+          Añadir el primero
+        </button>
+      }
+    </div>
+  }
+</section>

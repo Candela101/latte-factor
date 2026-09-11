@@ -1,0 +1,71 @@
+:host {
+  display: contents;
+  min-width: 0;
+}
+
+.select-menu {
+  position: fixed;
+  z-index: 35;
+  max-width: calc(100vw - 64px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 10px;
+  background: var(--bone);
+  box-shadow: 0 8px 18px rgba(29, 26, 22, 0.08);
+  animation: select-menu-in 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.select-menu.opens-above {
+  animation-name: select-menu-in-above;
+}
+
+.select-option {
+  min-height: 42px;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 9px;
+  border-radius: 6px;
+  padding: 5px 9px 5px 6px;
+  outline: 0;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.select-option:hover,
+.select-option:focus-visible {
+  background: var(--bone-deep);
+}
+
+.select-option:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.select-option.is-selected {
+  background: var(--cognac-soft);
+  color: var(--cognac-text);
+}
+
+.select-option-icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: var(--bone-lift);
+  color: var(--cognac);
+}
+
+.select-option-check {
+  color: var(--cognac);
+}

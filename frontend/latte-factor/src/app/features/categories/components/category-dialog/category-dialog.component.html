@@ -1,0 +1,69 @@
+<app-dialog
+  [title]="category() ? 'Editar categoría' : 'Nueva categoría'"
+  titleId="category-dialog-title"
+  description="Un nombre claro hace que registrar gastos sea más rápido."
+  [wide]="true"
+  (closed)="closed.emit()"
+  ><form
+    class="category-form"
+    (submit)="
+      $event.preventDefault(); saved.emit({ name: nameControl.value, iconKey: iconControl.value })
+    "
+    novalidate
+  >
+    <label class="field">
+      <span>Nombre <b aria-hidden="true">*</b></span>
+      <input
+        data-dialog-initial
+        type="text"
+        maxlength="32"
+        autocomplete="off"
+        placeholder="Ej. Viajes"
+        [formControl]="nameControl"
+        [attr.aria-invalid]="error() ? 'true' : null"
+        [attr.aria-describedby]="error() ? 'category-error' : null"
+      />
+    </label>
+
+    <fieldset class="category-fieldset">
+      <legend>Icono</legend>
+      <div class="category-icon-picker">
+        @for (icon of categoryIconOptions; track icon.key) {
+          <button
+            type="button"
+            [class.selected]="iconControl.value === icon.key"
+            [attr.aria-pressed]="iconControl.value === icon.key"
+            [attr.aria-label]="'Usar icono de ' + icon.label"
+            (click)="iconControl.setValue(icon.key)"
+          >
+            <app-category-icon [icon]="icon.key" />
+            <span>{{ icon.label }}</span>
+          </button>
+        }
+      </div>
+    </fieldset>
+
+    @if (error()) {
+      <p id="category-error" class="form-error" role="alert">
+        <svg lucideCircleAlert size="16" strokeWidth="1.8" aria-hidden="true"></svg>
+        {{ error() }}
+      </p>
+    }
+
+    <footer class="dialog-actions">
+      <button class="button button-secondary" type="button" (click)="closed.emit()">
+        Cancelar
+      </button>
+      <button class="button button-primary" type="submit">
+        <svg
+          lucideCircleCheck
+          class="button-icon"
+          size="17"
+          strokeWidth="1.8"
+          aria-hidden="true"
+        ></svg>
+        {{ category()?.key ? 'Guardar cambios' : 'Crear categoría' }}
+      </button>
+    </footer>
+  </form></app-dialog
+>

@@ -1,0 +1,88 @@
+<section
+  id="inicio"
+  class="dashboard-view"
+  [attr.aria-labelledby]="dashboardLoading() || backendError() ? null : 'page-title'"
+  [attr.aria-label]="
+    dashboardLoading()
+      ? 'Cargando ciclo actual'
+      : backendError()
+        ? 'Error al cargar el ciclo'
+        : null
+  "
+  [attr.aria-busy]="dashboardLoading() ? 'true' : 'false'"
+>
+  @if (dashboardLoading()) {
+    <div class="dashboard-state loading-state" role="status" aria-live="polite">
+      <span class="state-mark skeleton-mark" aria-hidden="true"></span>
+      <span class="skeleton-line skeleton-title" aria-hidden="true"></span>
+      <span class="skeleton-line" aria-hidden="true"></span>
+      <span class="skeleton-line skeleton-short" aria-hidden="true"></span>
+      <p>Cargando tu ciclo…</p>
+    </div>
+  } @else if (backendError()) {
+    <div class="dashboard-state error-state" role="alert" aria-live="assertive">
+      <svg lucideCircleAlert size="25" strokeWidth="1.7" aria-hidden="true"></svg>
+      <h1>No hemos podido cargar tu ciclo.</h1>
+      <p>Tus datos no se han modificado. Puedes intentarlo de nuevo cuando quieras.</p>
+      <button class="button button-secondary" type="button" (click)="retryDashboard()">
+        <svg lucidePlus class="button-icon" size="16" strokeWidth="1.8" aria-hidden="true"></svg>
+        Reintentar
+      </button>
+    </div>
+  } @else {
+    <div class="dashboard-content">
+      <header class="page-intro">
+        <div>
+          <h1 id="page-title" tabindex="-1">Tu ciclo, en perspectiva.</h1>
+          <p>
+            Una lectura corta para saber cuánto queda, cómo acompasas el tiempo y qué está moviendo
+            tu gasto.
+          </p>
+        </div>
+        <div class="cycle-summary panel-subbox" aria-label="Periodo actual">
+          <span class="mono-label">Periodo actual</span>
+          <strong
+            >{{ store.cycleStart() | cycleDate: store.demoToday }} –
+            {{ store.cycleEnd() | cycleDate: store.demoToday }}</strong
+          >
+          <button type="button" class="text-button" (click)="navigate.emit('settings')">
+            Revisar configuración
+          </button>
+        </div>
+      </header>
+
+      <app-available-summary [summary]="store.summary()" (addExpense)="addExpense.emit()" />
+
+      <app-spending-pace [pace]="store.pace()" />
+
+      <div class="lower-grid">
+        <app-top-categories
+          [categories]="store.categoryTotals()"
+          (navigate)="navigate.emit($event)"
+          (addExpense)="addExpense.emit()"
+        />
+
+        <app-recent-expenses
+          [expenses]="store.recentExpenses()"
+          [count]="store.cycleExpenses().length"
+          [today]="store.demoToday"
+          (navigate)="navigate.emit($event)"
+          (addExpense)="addExpense.emit()"
+        />
+      </div>
+
+      <section id="ajustes" class="cycle-footer panel-subbox" aria-label="Notas del ciclo">
+        <div>
+          <span class="mono-label">Tu referencia</span>
+          <p>
+            La base utilizable descuenta gastos fijos, ahorro y compromisos antes de calcular el
+            disponible.
+          </p>
+        </div>
+        <button type="button" class="text-button" (click)="navigate.emit('settings')">
+          Editar reservas y fechas
+        </button>
+      </section>
+    </div>
+  }
+</section>

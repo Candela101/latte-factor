@@ -1,0 +1,81 @@
+:host {
+  display: contents;
+  min-width: 0;
+}
+
+.recent-panel {
+  min-width: 0;
+}
+
+.movement-amount {
+  font-variant-numeric: tabular-nums;
+}
+
+.recent-panel {
+  min-width: 0;
+  padding: 24px;
+}
+
+.movement-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--hairline);
+  border-radius: 7px;
+  background: var(--bone);
+  color: var(--cognac);
+}
+
+.movement-copy {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.movement-copy strong {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.movement-copy span {
+  color: var(--ink-secondary);
+  font-size: 12px;
+}
+
+.movement-list {
+  display: grid;
+}
+
+.movement-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.movement-row:last-child {
+  border-bottom: 0;
+}
+
+.movement-amount {
+  align-self: start;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.compact-empty {
+  min-height: 120px;
+}
+
+@media (max-width: 720px) {
+  .recent-panel {
+    padding: 19px;
+  }
+}

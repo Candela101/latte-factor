@@ -1,0 +1,90 @@
+<section class="setup-view" aria-labelledby="setup-title">
+  <div class="setup-copy">
+    <h1 id="setup-title">Configura tu ciclo con calma.</h1>
+    <p>
+      Necesitamos una referencia sencilla para decirte cuánto queda. Esta información se podrá
+      cambiar más adelante.
+    </p>
+    <a class="text-button setup-demo-link" href="?demo=1">Ver demo sintética</a>
+  </div>
+
+  <form class="setup-form panel" (submit)="$event.preventDefault(); finishSetup()" novalidate>
+    <div class="form-section">
+      <h2>Tu nómina</h2>
+      <p class="form-help">La cantidad que entra al comienzo del ciclo.</p>
+      <app-form-field
+        [control]="draft.form.controls.salary"
+        label="Importe de la nómina"
+        suffix="EUR"
+        [invalid]="!!draft.error()?.message"
+        [describedBy]="draft.error()?.message ? 'setup-error' : null"
+      />
+    </div>
+
+    <div class="form-section form-section-grid">
+      <div>
+        <h2>Reservas del ciclo</h2>
+        <p class="form-help">Aparta primero lo que ya sabes que tiene destino.</p>
+      </div>
+      <app-form-field
+        [control]="draft.form.controls.fixed"
+        label="Gastos fijos"
+        [invalid]="!!draft.error()?.message"
+        [describedBy]="draft.error()?.message ? 'setup-error' : null"
+      />
+      <app-form-field
+        [control]="draft.form.controls.savings"
+        label="Ahorro reservado"
+        [invalid]="!!draft.error()?.message"
+        [describedBy]="draft.error()?.message ? 'setup-error' : null"
+      />
+      <app-form-field
+        [control]="draft.form.controls.commitments"
+        label="Otros compromisos"
+        [invalid]="!!draft.error()?.message"
+        [describedBy]="draft.error()?.message ? 'setup-error' : null"
+      />
+    </div>
+
+    <div class="form-section form-section-grid dates-section">
+      <div>
+        <h2>Fechas del ciclo</h2>
+        <p class="form-help">El ritmo se reinicia cuando empieza una nueva nómina.</p>
+      </div>
+      <app-form-field
+        [control]="draft.form.controls.start"
+        label="Comienzo"
+        type="date"
+        [invalid]="!!draft.error()?.message"
+        [describedBy]="draft.error()?.message ? 'setup-error' : null"
+      />
+      <app-form-field
+        [control]="draft.form.controls.end"
+        label="Final"
+        type="date"
+        [invalid]="!!draft.error()?.message"
+        [describedBy]="draft.error()?.message ? 'setup-error' : null"
+      />
+    </div>
+
+    @if (draft.error()?.message) {
+      <p id="setup-error" class="form-error setup-error" role="alert" aria-live="assertive">
+        <svg lucideCircleAlert size="16" strokeWidth="1.8" aria-hidden="true"></svg>
+        {{ draft.error()?.message }}
+      </p>
+    }
+
+    <div class="setup-actions">
+      <button class="button button-primary" type="submit">
+        <svg
+          lucideCircleCheck
+          class="button-icon"
+          size="17"
+          strokeWidth="1.8"
+          aria-hidden="true"
+        ></svg>
+        Guardar configuración
+      </button>
+    </div>
+  </form>
+</section>

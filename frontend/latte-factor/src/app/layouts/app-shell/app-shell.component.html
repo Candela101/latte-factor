@@ -1,0 +1,45 @@
+<div class="app-frame" [appRefreshOnChange]="store.summary()">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <app-header
+    [currentSection]="currentSection()"
+    [demoMode]="store.demoMode()"
+    [setupRequired]="store.setupRequired()"
+    (navigate)="activateNav($event)"
+    (addExpense)="openExpenseDialog()"
+  />
+  <main id="contenido" class="main-content" tabindex="-1">
+    @if (store.setupRequired()) {
+      <app-setup />
+    } @else {
+      @switch (currentSection()) {
+        @case ('movements') {
+          <app-movements
+            (addExpense)="openExpenseDialog()"
+            (editExpense)="openExpenseDialog($event)"
+          />
+        }
+        @case ('categories') {
+          <app-categories (addExpense)="openExpenseDialog()" />
+        }
+        @case ('settings') {
+          <app-settings />
+        }
+        @default {
+          <app-dashboard (addExpense)="openExpenseDialog()" (navigate)="activateNav($event)" />
+        }
+      }
+    }
+  </main>
+  <app-notification />
+  <app-navigation [active]="currentSection()" [mobile]="true" (navigate)="activateNav($event)" />
+  @if (expenseDialogOpen()) {
+    <app-expense-dialog
+      [expense]="editingExpense()"
+      [categories]="store.categoryDefinitions()"
+      [cycle]="store.cycle()"
+      [today]="store.demoToday"
+      (saved)="saveExpense($event)"
+      (closed)="expenseDialogOpen.set(false)"
+    />
+  }
+</div>

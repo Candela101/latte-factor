@@ -1,0 +1,72 @@
+<section class="rhythm-panel panel" aria-labelledby="rhythm-title">
+  <div class="section-heading rhythm-heading">
+    <div>
+      <h2 id="rhythm-title">¿Vas a buen ritmo?</h2>
+      <p>
+        Comparamos lo que has consumido con el tiempo que ya ha pasado, sin convertirlo en una nota.
+      </p>
+    </div>
+    <div
+      class="pace-status"
+      [class.is-alert]="pace().delta < 0"
+      [class.is-empty]="pace().available <= 0"
+    >
+      @if (pace().delta < 0) {
+        <svg lucideCircleAlert size="17" strokeWidth="1.8" aria-hidden="true"></svg>
+      } @else {
+        <svg lucideCircleCheck size="17" strokeWidth="1.8" aria-hidden="true"></svg>
+      }
+      <span>{{ pace().status }}</span>
+    </div>
+  </div>
+
+  <div
+    class="rhythm-visual"
+    role="img"
+    [attr.aria-label]="
+      'Has gastado ' +
+      (pace().spentPercent | percent) +
+      ' de la base utilizable y ha pasado el ' +
+      (pace().elapsed | percent) +
+      ' del ciclo'
+    "
+  >
+    <div class="rhythm-track" aria-hidden="true">
+      <span class="rhythm-actual" [style.width.%]="pace().spentPercent"></span>
+      <span class="rhythm-marker" [style.left.%]="pace().elapsed"></span>
+    </div>
+    <div class="rhythm-scale" aria-hidden="true">
+      <span>Inicio</span>
+      <span>Día {{ Math.round((pace().elapsed / 100) * pace().days) }} de {{ pace().days }}</span>
+      <span>Fin</span>
+    </div>
+    <div class="rhythm-legend">
+      <span
+        ><i class="legend-swatch legend-spent"></i> Gasto consumido ·
+        {{ pace().spentPercent | percent }}</span
+      >
+      <span
+        ><i class="legend-swatch legend-time"></i> Tiempo transcurrido ·
+        {{ pace().elapsed | percent }}</span
+      >
+    </div>
+  </div>
+
+  <div class="rhythm-summary">
+    <p>{{ pace().explanation }}</p>
+    <dl class="rhythm-metrics">
+      <div>
+        <dt>Gasto del ciclo</dt>
+        <dd>{{ pace().spentPercent | percent }}</dd>
+      </div>
+      <div>
+        <dt>Tiempo transcurrido</dt>
+        <dd>{{ pace().elapsed | percent }}</dd>
+      </div>
+      <div>
+        <dt>Margen de ritmo</dt>
+        <dd>{{ pace().delta >= 0 ? '+' : '−' }}{{ Math.abs(pace().delta) | percent }}</dd>
+      </div>
+    </dl>
+  </div>
+</section>

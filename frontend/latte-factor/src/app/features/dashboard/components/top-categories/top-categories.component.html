@@ -1,0 +1,46 @@
+<section id="categorias" class="categories-panel panel" aria-labelledby="categories-title">
+  <div class="section-heading compact-heading">
+    <div>
+      <h2 id="categories-title">Categorías principales</h2>
+    </div>
+    <div class="section-meta">
+      <span class="section-note">{{ categories().length }} categorías con movimiento</span>
+      <button class="text-button" type="button" (click)="navigate.emit('categories')">
+        Ver categorías
+      </button>
+    </div>
+  </div>
+
+  @if (categories().length) {
+    <div class="category-list">
+      @for (category of categories().slice(0, 4); track category.key) {
+        <button
+          class="category-row"
+          type="button"
+          [attr.aria-label]="category.name + ': ' + (category.amount | money)"
+          (click)="navigate.emit('categories')"
+        >
+          <span class="category-icon" aria-hidden="true">
+            <app-category-icon [icon]="category.iconKey" />
+          </span>
+          <span class="category-copy">
+            <strong>{{ category.name }}</strong>
+            <span>{{ category.share | percent }} del gasto</span>
+          </span>
+          <span class="category-amount">{{ category.amount | money }}</span>
+          <span class="category-bar" aria-hidden="true"
+            ><span [style.width.%]="category.share"></span
+          ></span>
+        </button>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <svg lucideUtensils size="24" strokeWidth="1.7" aria-hidden="true"></svg>
+      <p>Aún no hay gastos en este ciclo.</p>
+      <button class="text-button" type="button" (click)="addExpense.emit()">
+        Añadir el primero
+      </button>
+    </div>
+  }
+</section>

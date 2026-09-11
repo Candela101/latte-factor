@@ -34,6 +34,7 @@ This keeps the layout calm while making grouped content visible. Avoid putting b
 ### Accent
 
 - **Cognac** `#a35828` — active tab underline, focus ring, chart highlight
+- **Cognac Text** `#91471f` — small accent copy and text links on lifted surfaces
 - **Cognac Soft** `rgba(163,88,40,0.14)` — subtle hover background
 
 ## 3. Typography

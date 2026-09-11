@@ -1,0 +1,27 @@
+@if (notification.saveMessage()) {
+  <div
+    class="save-message"
+    [class.is-paused]="notification.notificationPaused()"
+    [class.is-closing]="notification.notificationClosing()"
+    (mouseenter)="notification.onNotificationMouseEnter()"
+    (mouseleave)="notification.onNotificationMouseLeave()"
+    (focusin)="notification.onNotificationFocusIn()"
+    (focusout)="notification.onNotificationFocusOut($event)"
+  >
+    <span class="save-message-icon" aria-hidden="true">
+      <svg lucideCircleCheck size="18" strokeWidth="1.8"></svg>
+    </span>
+    <span class="save-message-copy" role="status" aria-live="polite" aria-atomic="true">
+      <span class="save-message-source">Latte Factor</span>
+      <span>{{ notification.saveMessage() }}</span>
+    </span>
+    <button
+      class="save-message-close"
+      type="button"
+      aria-label="Cerrar notificación"
+      (click)="notification.dismissNotification()"
+    >
+      <svg lucideX size="15" strokeWidth="1.8" aria-hidden="true"></svg>
+    </button>
+  </div>
+}
