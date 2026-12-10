@@ -4,48 +4,48 @@
 }
 
 .rhythm-panel {
-  min-width: 0;
-}
-
-.rhythm-metrics dd {
-  font-variant-numeric: tabular-nums;
-}
-
-.rhythm-panel {
   margin-top: 16px;
-  padding: 28px 30px 25px;
+  padding: 18px;
+}
+
+.rhythm-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.rhythm-heading h2 {
+  margin: 0;
+  font-size: 25px;
 }
 
 .pace-status {
   display: inline-flex;
   align-items: center;
-  flex: 0 0 auto;
-  gap: 8px;
-  padding: 8px 11px;
-  border: 1px solid var(--hairline);
-  border-radius: 7px;
-  background: var(--bone);
-  color: var(--ink);
+  gap: 7px;
+  color: var(--ink-secondary);
   font-size: 13px;
-  font-weight: 500;
+}
+
+.pace-status svg {
+  flex: 0 0 auto;
 }
 
 .pace-status.is-alert,
 .pace-status.is-empty {
-  border-color: rgba(163, 88, 40, 0.32);
-  background: var(--cognac-soft);
+  color: var(--cognac-text);
 }
 
 .rhythm-visual {
-  margin-top: 28px;
+  margin-top: 24px;
 }
 
 .rhythm-track {
   position: relative;
-  height: 10px;
-  overflow: visible;
+  height: 8px;
   border-radius: 999px;
-  background: rgba(29, 26, 22, 0.14);
+  background: var(--bone-deep);
 }
 
 .rhythm-actual {
@@ -57,130 +57,84 @@
 
 .rhythm-marker {
   position: absolute;
-  top: -8px;
-  width: 1px;
-  height: 26px;
+  top: -5px;
+  width: 2px;
+  height: 18px;
   background: var(--cognac);
 }
 
 .rhythm-marker::after {
-  content: '';
   position: absolute;
-  top: 0;
-  left: -4px;
-  width: 9px;
-  height: 9px;
+  top: -2px;
+  left: -3px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--cognac);
+  content: '';
 }
 
-.rhythm-scale,
 .rhythm-legend {
   display: flex;
-  justify-content: space-between;
-  gap: 14px;
-  color: var(--ink-secondary);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.rhythm-scale {
-  margin-top: 12px;
-}
-
-.rhythm-legend {
-  justify-content: flex-start;
   flex-wrap: wrap;
-  margin-top: 18px;
-  text-transform: none;
+  gap: 8px 20px;
+  margin-top: 16px;
+  color: var(--ink-secondary);
+  font-size: 13px;
 }
 
 .rhythm-legend span {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-family: var(--font-body);
-  font-size: 12px;
-  letter-spacing: 0;
 }
 
 .legend-swatch {
-  width: 18px;
+  width: 14px;
   height: 3px;
-  display: inline-block;
   background: var(--ink);
 }
 
 .legend-time {
-  width: 1px;
-  height: 15px;
-  margin-inline: 8px;
+  width: 2px;
+  height: 14px;
+  margin-inline: 6px;
   background: var(--cognac);
 }
 
 .rhythm-summary {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 30px;
-  align-items: end;
-  margin-top: 23px;
-  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-top: 16px;
+  padding-top: 16px;
   border-top: 1px solid var(--hairline);
-}
-
-.rhythm-summary > p {
-  max-width: 680px;
-  color: var(--ink-secondary);
   font-size: 14px;
 }
 
-.rhythm-metrics {
-  display: flex;
-  align-items: flex-end;
-  gap: 24px;
-}
-
-.rhythm-metrics div {
-  display: grid;
-  gap: 4px;
-}
-
-.rhythm-metrics dt {
-  color: var(--ink-secondary);
-  font-size: 11px;
-  white-space: nowrap;
-}
-
-.rhythm-metrics dd {
+.daily-reference strong {
   font-family: var(--font-display);
-  font-size: 23px;
-  line-height: 1;
+  font-size: 28px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.rhythm-note,
+.days-remaining {
+  color: var(--ink-secondary);
+  font-size: 13px;
 }
 
 @media (max-width: 720px) {
+  .rhythm-summary {
+    gap: 5px;
+  }
+}
+
+@media (min-width: 721px) {
   .rhythm-panel {
-    padding: 20px;
-  }
-  .rhythm-summary {
-    grid-template-columns: 1fr;
-    display: grid;
-  }
-  .pace-status {
-    width: fit-content;
-  }
-  .rhythm-summary {
-    gap: 20px;
-  }
-  .rhythm-metrics {
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .rhythm-metrics dt {
-    font-size: 10px;
-  }
-  .rhythm-metrics dd {
-    font-size: 21px;
+    padding: 24px;
   }
 }

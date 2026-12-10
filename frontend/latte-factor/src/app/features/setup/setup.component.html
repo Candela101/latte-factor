@@ -1,11 +1,8 @@
 <section class="setup-view" aria-labelledby="setup-title">
   <div class="setup-copy">
-    <h1 id="setup-title">Configura tu ciclo con calma.</h1>
-    <p>
-      Necesitamos una referencia sencilla para decirte cuánto queda. Esta información se podrá
-      cambiar más adelante.
-    </p>
-    <a class="text-button setup-demo-link" href="?demo=1">Ver demo sintética</a>
+    <h1 id="setup-title">Configura tu primer ciclo</h1>
+    <p>Indica tus ingresos y reservas para saber cuánto queda. Puedes ajustarlos después.</p>
+    <a class="text-button setup-demo-link" href="?demo=1">Explorar con datos de ejemplo</a>
   </div>
 
   <form class="setup-form panel" (submit)="$event.preventDefault(); finishSetup()" novalidate>
@@ -16,8 +13,8 @@
         [control]="draft.form.controls.salary"
         label="Importe de la nómina"
         suffix="EUR"
-        [invalid]="!!draft.error()?.message"
-        [describedBy]="draft.error()?.message ? 'setup-error' : null"
+        [invalid]="draft.error()?.field === 'salary'"
+        [describedBy]="draft.error()?.field === 'salary' ? 'setup-error' : null"
       />
     </div>
 
@@ -28,21 +25,24 @@
       </div>
       <app-form-field
         [control]="draft.form.controls.fixed"
+        suffix="EUR"
         label="Gastos fijos"
-        [invalid]="!!draft.error()?.message"
-        [describedBy]="draft.error()?.message ? 'setup-error' : null"
+        [invalid]="draft.error()?.field === 'fixed'"
+        [describedBy]="draft.error()?.field === 'fixed' ? 'setup-error' : null"
       />
       <app-form-field
         [control]="draft.form.controls.savings"
+        suffix="EUR"
         label="Ahorro reservado"
-        [invalid]="!!draft.error()?.message"
-        [describedBy]="draft.error()?.message ? 'setup-error' : null"
+        [invalid]="draft.error()?.field === 'savings'"
+        [describedBy]="draft.error()?.field === 'savings' ? 'setup-error' : null"
       />
       <app-form-field
         [control]="draft.form.controls.commitments"
+        suffix="EUR"
         label="Otros compromisos"
-        [invalid]="!!draft.error()?.message"
-        [describedBy]="draft.error()?.message ? 'setup-error' : null"
+        [invalid]="draft.error()?.field === 'commitments'"
+        [describedBy]="draft.error()?.field === 'commitments' ? 'setup-error' : null"
       />
     </div>
 
@@ -55,15 +55,15 @@
         [control]="draft.form.controls.start"
         label="Comienzo"
         type="date"
-        [invalid]="!!draft.error()?.message"
-        [describedBy]="draft.error()?.message ? 'setup-error' : null"
+        [invalid]="draft.error()?.field === 'dates'"
+        [describedBy]="draft.error()?.field === 'dates' ? 'setup-error' : null"
       />
       <app-form-field
         [control]="draft.form.controls.end"
         label="Final"
         type="date"
-        [invalid]="!!draft.error()?.message"
-        [describedBy]="draft.error()?.message ? 'setup-error' : null"
+        [invalid]="draft.error()?.field === 'dates'"
+        [describedBy]="draft.error()?.field === 'dates' ? 'setup-error' : null"
       />
     </div>
 

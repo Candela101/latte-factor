@@ -4,8 +4,7 @@
 }
 
 .movement-ledger {
-  margin-top: 24px;
-  overflow: hidden;
+  margin-top: 16px;
 }
 
 .ledger-heading {
@@ -13,11 +12,11 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
-  padding: 25px 28px 20px;
+  padding: 20px 24px 16px;
 }
 
 .ledger-heading h2 {
-  font-size: 30px;
+  font-size: 25px;
   line-height: 1.1;
 }
 
@@ -28,11 +27,11 @@
 }
 
 .ledger-groups {
-  padding: 0 28px 10px;
+  padding: 0 24px 12px;
 }
 
 .ledger-day {
-  padding-top: 24px;
+  padding-top: 16px;
 }
 
 .ledger-day + .ledger-day {
@@ -56,7 +55,7 @@
 .ledger-day-heading > span {
   color: var(--ink-secondary);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -67,10 +66,10 @@
 .ledger-row {
   min-width: 0;
   display: grid;
-  grid-template-columns: 38px minmax(0, 1fr) auto 76px;
+  grid-template-columns: 36px minmax(0, 1fr) auto 44px;
   align-items: center;
-  gap: 13px;
-  min-height: 68px;
+  gap: 10px;
+  min-height: 64px;
   border-bottom: 1px solid var(--hairline);
   color: var(--ink);
   transition: background-color 160ms ease;
@@ -101,7 +100,7 @@
 
 .ledger-copy strong {
   overflow: hidden;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -121,36 +120,29 @@
 }
 
 .ledger-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 5px;
-  opacity: 0;
-  transition: opacity 140ms ease;
-}
-
-.ledger-row:hover .ledger-actions,
-.ledger-row:focus-within .ledger-actions {
-  opacity: 1;
+  grid-column: 4;
+  grid-row: 1;
 }
 
 .delete-confirmation {
+  grid-column: 2 / -1;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 7px;
   color: var(--ink-secondary);
-  font-size: 11px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
 .delete-confirmation button {
-  min-width: 32px;
-  min-height: 32px;
+  min-width: 44px;
+  min-height: 44px;
   border: 1px solid var(--hairline-strong);
   border-radius: 6px;
   background: var(--bone);
   color: var(--ink);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .delete-confirmation button:first-of-type {
@@ -198,29 +190,27 @@
 @media (max-width: 720px) {
   .ledger-heading {
     align-items: flex-start;
-    padding: 21px 18px 17px;
+    padding: 18px 16px 14px;
   }
   .ledger-groups {
-    padding: 0 18px 8px;
+    padding: 0 16px 8px;
   }
   .ledger-row {
-    grid-template-columns: 36px minmax(0, 1fr) auto;
-    gap: 10px;
-    padding: 11px 0;
+    grid-template-columns: minmax(0, 1fr) auto 44px;
+    gap: 8px;
+    padding: 10px 0;
   }
-  .ledger-actions,
+  .ledger-icon {
+    display: none;
+  }
+  .ledger-actions {
+    grid-column: 3;
+  }
   .delete-confirmation {
-    grid-column: 2 / -1;
-    justify-content: flex-start;
-    opacity: 1;
+    grid-column: 1 / -1;
+    justify-content: flex-end;
   }
   .movement-empty {
     min-height: 300px;
-  }
-}
-
-@media (hover: none) and (pointer: coarse) {
-  .ledger-actions {
-    opacity: 1;
   }
 }

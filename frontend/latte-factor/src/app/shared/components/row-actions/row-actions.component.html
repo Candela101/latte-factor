@@ -1,0 +1,35 @@
+<button
+  #trigger
+  class="icon-button actions-trigger"
+  type="button"
+  [attr.aria-label]="'Opciones de ' + label()"
+  [attr.aria-expanded]="expanded()"
+  [attr.aria-controls]="expanded() ? menuId() : null"
+  (click)="expanded.set(!expanded())"
+>
+  <svg lucideEllipsis size="20" strokeWidth="1.8" aria-hidden="true"></svg>
+</button>
+@if (expanded()) {
+  <div
+    class="row-action-options"
+    [id]="menuId()"
+    role="group"
+    [attr.aria-label]="'Acciones de ' + label()"
+  >
+    <button type="button" [attr.aria-label]="'Editar ' + label()" (click)="choose('edit')">
+      <svg lucidePencil size="17" strokeWidth="1.8" aria-hidden="true"></svg>
+      Editar
+    </button>
+    <button
+      type="button"
+      [disabled]="deleteDisabled()"
+      [attr.aria-label]="
+        deleteDisabled() ? 'La categoría Otros no se puede eliminar' : 'Eliminar ' + label()
+      "
+      (click)="choose('delete')"
+    >
+      <svg lucideTrash2 size="17" strokeWidth="1.8" aria-hidden="true"></svg>
+      Eliminar
+    </button>
+  </div>
+}

@@ -40,6 +40,7 @@
 
 @media (max-width: 720px) {
   .app-frame {
-    padding: 0 14px 84px;
+    padding: env(safe-area-inset-top) max(14px, env(safe-area-inset-right))
+      calc(84px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
   }
 }

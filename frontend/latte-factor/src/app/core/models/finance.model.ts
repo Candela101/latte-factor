@@ -56,10 +56,11 @@ export interface PaceSummary {
   readonly available: number;
   readonly delta: number;
   readonly status: string;
-  readonly explanation: string;
   readonly spentPercent: number;
   readonly elapsed: number;
-  readonly days: number;
+  readonly remainingDays: number;
+  readonly dailyAvailable: number;
+  readonly upcoming: boolean;
 }
 export interface ExpenseView extends Expense {
   readonly categoryName: string;

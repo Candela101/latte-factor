@@ -55,13 +55,15 @@ export class AppShellComponent {
   }
   protected activateNav(key: SectionKey): void {
     const target = NAVIGATION.find((item) => item.key === key)?.target;
-    if (!target) return;
-    window.history.replaceState(
-      window.history.state,
-      '',
-      `${window.location.pathname}${window.location.search}#${target}`,
-    );
+    if (!target || this.store.setupRequired()) return;
+    if (this.currentSection() !== key)
+      window.history.pushState(
+        window.history.state,
+        '',
+        `${window.location.pathname}${window.location.search}#${target}`,
+      );
     this.currentSection.set(key);
+    this.expenseDialogOpen.set(false);
     this.notification.clearNotification();
     this.schedule(() => {
       this.document
@@ -74,7 +76,11 @@ export class AppShellComponent {
   private restoreSection(): void {
     const target = this.document.location?.hash.replace(/^#/, '');
     const section = NAVIGATION.find((item) => item.target === target);
-    if (section) this.currentSection.set(section.key);
+    if (section || !target) {
+      this.currentSection.set(section?.key ?? 'home');
+      this.expenseDialogOpen.set(false);
+      this.notification.clearNotification();
+    }
   }
   protected openExpenseDialog(expense: Expense | null = null): void {
     if (this.store.setupRequired()) return;

@@ -32,13 +32,13 @@
 
 .movement-search input {
   width: 100%;
-  min-height: 43px;
+  min-height: 46px;
   border: 1px solid var(--hairline-strong);
   border-radius: 7px;
   outline: 0;
   background: var(--bone-lift);
   color: var(--ink);
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .movement-search input {
@@ -96,7 +96,7 @@
   align-self: end;
   color: var(--ink-secondary);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.06em;
   line-height: 1;
@@ -105,7 +105,7 @@
 
 .select-control-trigger {
   width: 100%;
-  min-height: 43px;
+  min-height: 46px;
   display: grid;
   grid-template-columns: 18px minmax(0, 1fr) 16px;
   grid-template-rows: auto auto;
@@ -159,9 +159,23 @@
 @media (max-width: 720px) {
   .movement-toolbar {
     grid-template-columns: 1fr 1fr;
-    padding: 12px 18px;
+    padding: 12px 16px;
   }
   .movement-search {
     grid-column: 1 / -1;
+  }
+  .select-control-trigger {
+    grid-template-columns: minmax(0, 1fr) 16px;
+    column-gap: 6px;
+  }
+  .select-control-leading {
+    display: none;
+  }
+  .select-control-label,
+  .select-control-value {
+    grid-column: 1;
+  }
+  .select-control-chevron {
+    grid-column: 2;
   }
 }

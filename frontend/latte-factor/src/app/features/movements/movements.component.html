@@ -1,21 +1,23 @@
 <section id="movimientos" class="movements-view" aria-labelledby="movements-title">
   <header class="movements-intro">
     <div>
-      <h1 id="movements-title" tabindex="-1">Tus movimientos, en orden.</h1>
-      <p>
-        Revisa cada gasto del ciclo, encuentra lo que buscas y corrige cualquier detalle sin perder
-        la perspectiva.
-      </p>
+      <h1 id="movements-title" tabindex="-1">Movimientos</h1>
+      <p>Busca, revisa y edita tus gastos.</p>
     </div>
     <div class="movements-intro-actions">
       <span class="cycle-caption">
         <span class="mono-label">Ciclo actual</span>
         <strong
-          >{{ store.cycleStart() | cycleDate: store.demoToday }} –
-          {{ store.cycleEnd() | cycleDate: store.demoToday }}</strong
+          >{{ store.cycleStart() | cycleDate: store.today() }} –
+          {{ store.cycleEnd() | cycleDate: store.today() }}</strong
         >
       </span>
-      <button class="button button-primary" type="button" (click)="addExpense.emit()">
+      <button
+        data-add-expense
+        class="button button-primary"
+        type="button"
+        (click)="addExpense.emit()"
+      >
         <svg lucidePlus class="button-icon" size="17" strokeWidth="1.8" aria-hidden="true"></svg>
         Añadir gasto
       </button>
@@ -51,7 +53,7 @@
 
   <app-movement-ledger
     [groups]="groupedExpenses()"
-    [today]="store.demoToday"
+    [today]="store.today()"
     [resultSummary]="movementResultSummary()"
     [filtersActive]="filtersActive()"
     [pendingDeleteId]="pendingDeleteId()"

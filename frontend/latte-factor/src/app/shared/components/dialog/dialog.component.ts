@@ -23,10 +23,13 @@ export class DialogComponent {
   private readonly returnFocus =
     this.document.activeElement instanceof HTMLElement ? this.document.activeElement : null;
   constructor() {
+    const previousOverflow = this.document.body.style.overflow;
+    this.document.body.style.overflow = 'hidden';
     afterNextRender(() =>
       this.element.nativeElement.querySelector<HTMLElement>('[data-dialog-initial]')?.focus(),
     );
     inject(DestroyRef).onDestroy(() => {
+      this.document.body.style.overflow = previousOverflow;
       queueMicrotask(() => {
         if (this.returnFocus?.isConnected) this.returnFocus.focus();
         else this.document.querySelector<HTMLElement>('[data-add-expense]')?.focus();

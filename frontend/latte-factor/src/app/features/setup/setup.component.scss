@@ -4,12 +4,12 @@
 }
 
 .setup-view {
-  padding: 72px 0 40px;
+  padding: 32px 0;
 }
 
 .setup-copy p {
   max-width: 650px;
-  margin-top: 14px;
+  margin-top: 8px;
   color: var(--ink-secondary);
   font-size: 16px;
 }
@@ -24,8 +24,11 @@
 }
 
 .setup-copy h1 {
-  margin-top: 10px;
-  font-size: clamp(42px, 6vw, 62px);
+  margin-top: 0;
+}
+
+.setup-demo-link {
+  margin-top: 8px;
 }
 
 .setup-form {
@@ -88,7 +91,7 @@
 
 @media (max-width: 720px) {
   .setup-view {
-    padding-top: 42px;
+    padding-top: 20px;
   }
   .setup-copy p {
     font-size: 15px;

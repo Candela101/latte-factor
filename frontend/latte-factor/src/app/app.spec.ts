@@ -46,6 +46,7 @@ describe('Finance application', () => {
     fixture.detectChanges();
   }
   beforeEach(async () => {
+    window.localStorage.clear();
     await TestBed.configureTestingModule({ imports: [App] }).compileComponents();
     vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
   });
@@ -60,8 +61,10 @@ describe('Finance application', () => {
     render(false);
     expect(store.setupRequired()).toBe(true);
     expect(store.expenses()).toHaveLength(0);
-    expect(element('h1').textContent).toContain('Configura tu ciclo con calma.');
-    expect(element<HTMLButtonElement>('[data-add-expense]').disabled).toBe(true);
+    expect(element('h1').textContent).toContain('Configura tu primer ciclo');
+    expect(view.querySelector('[data-add-expense]')).toBeNull();
+    expect(view.querySelector('.top-navigation')).toBeNull();
+    expect(view.querySelector('.mobile-navigation')).toBeNull();
   });
 
   it('saves setup through the shared form fields and reveals an empty dashboard', () => {
@@ -70,7 +73,8 @@ describe('Finance application', () => {
     submit('.setup-form');
     expect(store.salary()).toBe(2400);
     expect(store.setupRequired()).toBe(false);
-    expect(element('h1').textContent).toContain('Tu ciclo, en perspectiva.');
+    expect(element('h1').textContent).toContain('Tu ciclo');
+    expect(view.querySelector('.mobile-navigation')).toBeTruthy();
     expect(store.expenses()).toHaveLength(0);
   });
 
@@ -81,6 +85,10 @@ describe('Finance application', () => {
     expect(store.setupRequired()).toBe(true);
     expect(element('#setup-error').textContent).toContain('no puede ser negativo');
     expect(element('#setup-error').getAttribute('role')).toBe('alert');
+    expect(view.querySelectorAll('input[aria-invalid="true"]')).toHaveLength(1);
+    expect(
+      element('app-form-field[label="Ahorro reservado"] input').getAttribute('aria-invalid'),
+    ).toBe('true');
   });
 
   it('renders accumulated and reserved savings from parent inputs', () => {
@@ -96,7 +104,7 @@ describe('Finance application', () => {
 
   it('preserves the demo query and restores fragment navigation', () => {
     render(true, '#categorias');
-    expect(element('h1').textContent).toContain('Cada gasto, en su lugar.');
+    expect(element('h1').textContent).toContain('Categorías');
     navigate('movimientos');
     expect(window.location.search).toBe('?demo=1');
     expect(window.location.hash).toBe('#movimientos');
@@ -110,6 +118,7 @@ describe('Finance application', () => {
     click('[data-add-expense]');
     input('.amount-field input', '12,50');
     input('.expense-form input[maxlength="80"]', 'Prueba de café');
+    click('.quick-category');
     submit('.expense-form');
     expect(view.querySelector('[role="dialog"]')).toBeNull();
     expect(store.spent()).toBeCloseTo(initial + 12.5);
@@ -124,7 +133,11 @@ describe('Finance application', () => {
     input('.amount-field input', '12,50');
     input('.expense-form input[type="date"]', '2026-07-31');
     submit('.expense-form');
-    expect(element('#expense-error').textContent).toContain('dentro del ciclo actual');
+    expect(element('#date-error').textContent).toContain('dentro del ciclo actual');
+    expect(element('.amount-field input').hasAttribute('aria-invalid')).toBe(false);
+    expect(element('.expense-form input[type="date"]').getAttribute('aria-invalid')).toBe('true');
+    expect(element('.expense-form input[type="date"]').getAttribute('min')).toBe('2026-08-01');
+    expect(element('.expense-form input[type="date"]').getAttribute('max')).toBe('2026-08-31');
     expect(store.spent()).toBe(initial);
     expect(view.querySelector('[role="dialog"]')).toBeTruthy();
   });
@@ -181,6 +194,7 @@ describe('Finance application', () => {
     render();
     navigate('movimientos');
     const expense = store.expenses()[0];
+    click(`[aria-label="Opciones de ${expense.description}"]`);
     click(`[aria-label="Editar ${expense.description}"]`);
     expect(element<HTMLInputElement>('.expense-form input[maxlength="80"]').value).toBe(
       expense.description,
@@ -188,7 +202,8 @@ describe('Finance application', () => {
     input('.amount-field input', '9,75');
     submit('.expense-form');
     expect(store.expenses().find((current) => current.id === expense.id)?.amount).toBe(9.75);
-    click(`[data-delete-trigger="${expense.id}"]`);
+    click(`[data-delete-trigger="${expense.id}"] button`);
+    click(`[aria-label="Eliminar ${expense.description}"]`);
     expect(store.expenses().some((current) => current.id === expense.id)).toBe(true);
     click(`[data-confirm-delete="${expense.id}"]`);
     expect(store.expenses().some((current) => current.id === expense.id)).toBe(false);
@@ -207,20 +222,58 @@ describe('Finance application', () => {
     expect(element('#category-error').textContent).toContain('Ya existe');
   });
 
-  it('reassigns movements when deleting a category and offers a valid default afterwards', () => {
+  it('reassigns movements when deleting a category and requires an explicit category afterwards', () => {
     render();
     navigate('categorias');
-    click('[data-category-key="coffee"] [data-category-delete-trigger]');
+    click('[data-category-key="coffee"] [data-category-delete-trigger] button');
+    click('[data-category-key="coffee"] [aria-label="Eliminar categoría Café"]');
     click('[data-category-key="coffee"] [data-category-confirm-delete]');
     expect(store.expenses().some((expense) => expense.category === 'coffee')).toBe(false);
     expect(store.categoryDefinitions().some((category) => category.key === 'coffee')).toBe(false);
     click('[data-add-expense]');
     input('.amount-field input', '3');
     submit('.expense-form');
-    expect(view.querySelector('#expense-error')).toBeNull();
+    expect(element('#category-error').textContent).toContain('Elige una categoría');
+    click('.quick-category');
+    submit('.expense-form');
+    expect(view.querySelector('[role="dialog"]')).toBeNull();
     expect(
       store.categoryDefinitions().some((category) => category.key === store.expenses()[0].category),
     ).toBe(true);
+  });
+
+  it('finds custom categories by name and keeps the selected category after collapsing the search', () => {
+    render();
+    store.saveCategory('Viajes', 'transport', null);
+    store.saveCategory('Educación', 'other', null);
+    fixture.detectChanges();
+    click('[data-add-expense]');
+    expect(view.querySelectorAll('.quick-category')).toHaveLength(4);
+    click('.category-fieldset .text-button');
+    input('.category-search input', 'educacion');
+    expect(view.querySelectorAll('.quick-category')).toHaveLength(1);
+    expect(element('.quick-category').textContent).toContain('Educación');
+    click('.quick-category');
+    click('.category-fieldset .text-button');
+    expect(element('.quick-category[aria-pressed="true"]').textContent).toContain('Educación');
+    input('.amount-field input', '22');
+    submit('.expense-form');
+    expect(store.expenses()[0].category).toBe('educacion');
+  });
+
+  it('closes row actions with Escape and restores the trigger without opening a dialog', () => {
+    render();
+    navigate('movimientos');
+    const trigger = element<HTMLButtonElement>('.actions-trigger');
+    trigger.click();
+    fixture.detectChanges();
+    const action = element<HTMLButtonElement>('.row-action-options button');
+    action.focus();
+    action.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+    expect(view.querySelector('.row-action-options')).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+    expect(view.querySelector('[role="dialog"]')).toBeNull();
   });
 
   it('previews settings without committing and can undo or save the draft', () => {

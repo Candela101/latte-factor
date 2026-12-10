@@ -17,22 +17,22 @@
         [control]="form().controls.salary"
         label="Nómina o ingreso principal"
         suffix="EUR"
-        [invalid]="!!(error()?.field === 'salary')"
-        [describedBy]="error()?.message ? 'settings-error' : null"
+        [invalid]="error()?.field === 'salary'"
+        [describedBy]="error()?.field === 'salary' ? 'settings-error' : null"
       />
       <app-form-field
         [control]="form().controls.start"
         label="Comienzo"
         type="date"
-        [invalid]="!!(error()?.field === 'dates')"
-        [describedBy]="error()?.message ? 'settings-error' : null"
+        [invalid]="error()?.field === 'dates'"
+        [describedBy]="error()?.field === 'dates' ? 'settings-error' : null"
       />
       <app-form-field
         [control]="form().controls.end"
         label="Final"
         type="date"
-        [invalid]="!!(error()?.field === 'dates')"
-        [describedBy]="error()?.message ? 'settings-error' : null"
+        [invalid]="error()?.field === 'dates'"
+        [describedBy]="error()?.field === 'dates' ? 'settings-error' : null"
       />
     </div>
   </fieldset>
@@ -48,22 +48,22 @@
         [control]="form().controls.fixed"
         label="Gastos fijos"
         suffix="EUR"
-        [invalid]="!!(error()?.field === 'fixed')"
-        [describedBy]="error()?.message ? 'settings-error' : null"
+        [invalid]="error()?.field === 'fixed'"
+        [describedBy]="error()?.field === 'fixed' ? 'settings-error' : null"
       />
       <app-form-field
         [control]="form().controls.savings"
         label="Ahorro reservado"
         suffix="EUR"
-        [invalid]="!!(error()?.field === 'savings')"
-        [describedBy]="error()?.message ? 'settings-error' : null"
+        [invalid]="error()?.field === 'savings'"
+        [describedBy]="error()?.field === 'savings' ? 'settings-error' : null"
       />
       <app-form-field
         [control]="form().controls.commitments"
         label="Otros compromisos"
         suffix="EUR"
-        [invalid]="!!(error()?.field === 'commitments')"
-        [describedBy]="error()?.message ? 'settings-error' : null"
+        [invalid]="error()?.field === 'commitments'"
+        [describedBy]="error()?.field === 'commitments' ? 'settings-error' : null"
       />
     </div>
   </fieldset>

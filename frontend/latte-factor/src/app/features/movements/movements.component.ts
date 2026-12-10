@@ -236,7 +236,7 @@ export class MovementsComponent {
     this.schedule(
       () =>
         this.document
-          .querySelector<HTMLButtonElement>(`[data-delete-trigger="${expenseId}"]`)
+          .querySelector<HTMLButtonElement>(`[data-delete-trigger="${expenseId}"] button`)
           ?.focus(),
       0,
     );

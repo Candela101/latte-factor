@@ -1,11 +1,8 @@
 <section id="ajustes" class="settings-view" aria-labelledby="settings-title">
   <header class="settings-intro">
     <div>
-      <h1 id="settings-title" tabindex="-1">Tu ciclo, bien afinado.</h1>
-      <p>
-        Ajusta cuándo empieza, cuánto entra y qué apartas antes de leer el disponible. Nada se
-        guarda hasta que tú lo confirmas.
-      </p>
+      <h1 id="settings-title" tabindex="-1">Ajustes del ciclo</h1>
+      <p>Define tus ingresos, reservas y fechas. Tú decides cuándo guardar.</p>
     </div>
     <div class="settings-intro-status" aria-live="polite">
       <span class="mono-label">Estado del borrador</span>
@@ -15,7 +12,7 @@
 
   <section class="settings-statement" aria-label="Impacto de los ajustes">
     <p>
-      Antes de leer el gasto, apartas
+      Apartas
       <strong>
         @if (draft.settingsPreviewReserveTotal() !== null) {
           {{ draft.settingsPreviewReserveTotal() ?? 0 | money }}
@@ -98,15 +95,67 @@
           </dd>
         </div>
       </dl>
-      <div class="settings-data-note">
-        <svg lucideSettings size="18" strokeWidth="1.7" aria-hidden="true"></svg>
+      <div class="settings-data-note" [class.is-warning]="!store.persistenceAvailable()">
+        <svg lucideHardDrive size="18" strokeWidth="1.7" aria-hidden="true"></svg>
         <div>
-          <strong>Datos de esta sesión</strong>
-          <p>
-            La demo es sintética y vive en memoria. Al recargar, vuelve a sus valores iniciales.
-          </p>
+          @if (store.persistenceAvailable()) {
+            <strong>Guardado en este navegador</strong>
+            <p>
+              @if (store.demoMode()) {
+                Tus pruebas se guardan en este navegador, separadas de tus datos personales.
+              } @else {
+                Tu ciclo, categorías y movimientos seguirán aquí cuando vuelvas desde este navegador.
+              }
+            </p>
+            <button class="text-button" type="button" (click)="resetDialogOpen.set(true)">
+              {{ store.demoMode() ? 'Restablecer la demo' : 'Borrar datos locales' }}
+            </button>
+          } @else {
+            <strong>Guardado local no disponible</strong>
+            <p>
+              El navegador está bloqueando el almacenamiento. Los cambios solo durarán mientras esta
+              pestaña siga abierta.
+            </p>
+          }
         </div>
       </div>
     </aside>
   </div>
 </section>
+
+@if (resetDialogOpen()) {
+  <app-dialog
+    [title]="store.demoMode() ? 'Restablecer la demo' : 'Borrar datos locales'"
+    titleId="settings-reset-dialog-title"
+    [description]="
+      store.demoMode()
+        ? 'Se descartarán las pruebas que hayas hecho en esta demo.'
+        : 'Se borrarán el ciclo, los gastos y las categorías guardados en este navegador.'
+    "
+    (closed)="resetDialogOpen.set(false)"
+  >
+    <div class="dialog-confirmation">
+      <p>Esta acción no se puede deshacer.</p>
+      <footer class="dialog-actions">
+        <button
+          data-dialog-initial
+          class="button button-secondary"
+          type="button"
+          (click)="resetDialogOpen.set(false)"
+        >
+          Conservar datos
+        </button>
+        <button class="button button-primary" type="button" (click)="confirmDataReset()">
+          <svg
+            lucideRotateCcw
+            class="button-icon"
+            size="17"
+            strokeWidth="1.8"
+            aria-hidden="true"
+          ></svg>
+          {{ store.demoMode() ? 'Restablecer demo' : 'Borrar y empezar de nuevo' }}
+        </button>
+      </footer>
+    </div>
+  </app-dialog>
+}

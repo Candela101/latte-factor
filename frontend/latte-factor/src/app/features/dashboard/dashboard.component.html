@@ -33,20 +33,15 @@
     <div class="dashboard-content">
       <header class="page-intro">
         <div>
-          <h1 id="page-title" tabindex="-1">Tu ciclo, en perspectiva.</h1>
-          <p>
-            Una lectura corta para saber cuánto queda, cómo acompasas el tiempo y qué está moviendo
-            tu gasto.
-          </p>
+          <h1 id="page-title" tabindex="-1">Tu ciclo</h1>
         </div>
         <div class="cycle-summary panel-subbox" aria-label="Periodo actual">
-          <span class="mono-label">Periodo actual</span>
           <strong
-            >{{ store.cycleStart() | cycleDate: store.demoToday }} –
-            {{ store.cycleEnd() | cycleDate: store.demoToday }}</strong
+            >{{ store.cycleStart() | cycleDate: store.today() }} –
+            {{ store.cycleEnd() | cycleDate: store.today() }}</strong
           >
           <button type="button" class="text-button" (click)="navigate.emit('settings')">
-            Revisar configuración
+            Ajustar ciclo
           </button>
         </div>
       </header>
@@ -65,7 +60,7 @@
         <app-recent-expenses
           [expenses]="store.recentExpenses()"
           [count]="store.cycleExpenses().length"
-          [today]="store.demoToday"
+          [today]="store.today()"
           (navigate)="navigate.emit($event)"
           (addExpense)="addExpense.emit()"
         />

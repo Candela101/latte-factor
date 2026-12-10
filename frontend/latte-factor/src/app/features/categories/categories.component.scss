@@ -4,14 +4,14 @@
 }
 
 .category-view {
-  padding: 72px 0 40px;
+  padding: 32px 0;
 }
 
 .category-intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
-  gap: 40px;
+  gap: 20px;
 }
 
 .category-intro h1 {
@@ -21,7 +21,7 @@
 
 .category-intro > div:first-child > p {
   max-width: 650px;
-  margin-top: 14px;
+  margin-top: 8px;
   color: var(--ink-secondary);
   font-size: 16px;
 }
@@ -36,9 +36,9 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 48px;
-  margin-top: 42px;
-  padding: 26px 0;
+  gap: 24px;
+  margin-top: 24px;
+  padding: 16px 0;
   border-top: 1px solid var(--hairline-strong);
   border-bottom: 1px solid var(--hairline-strong);
 }
@@ -46,7 +46,7 @@
 .category-statement > p {
   max-width: 730px;
   font-family: var(--font-display);
-  font-size: clamp(28px, 3.7vw, 43px);
+  font-size: 24px;
   line-height: 1.14;
   letter-spacing: -0.025em;
   text-wrap: balance;
@@ -71,12 +71,10 @@
 
 .category-statement dt {
   color: var(--ink-secondary);
-  font-family: var(--font-mono);
-  font-size: 9px;
+  font-family: var(--font-body);
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  white-space: nowrap;
+  letter-spacing: 0;
 }
 
 .category-statement dd {
@@ -99,7 +97,7 @@
   .category-intro {
     grid-template-columns: 1fr;
     align-items: start;
-    gap: 22px;
+    gap: 12px;
   }
   .category-intro-actions {
     justify-content: space-between;
@@ -119,41 +117,45 @@
 
 @media (max-width: 720px) {
   .category-view {
-    padding-top: 42px;
+    padding-top: 20px;
   }
   .category-intro-actions {
-    align-items: stretch;
-    flex-direction: column;
-    gap: 13px;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
   }
   .category-intro-actions .cycle-caption {
     text-align: left;
   }
   .category-intro-actions .button {
-    width: 100%;
+    flex: 0 0 auto;
   }
   .category-statement {
-    margin-top: 34px;
-    padding: 21px 0;
+    margin-top: 20px;
+    padding: 14px 0;
+    gap: 14px;
   }
   .category-statement > p {
-    font-size: clamp(27px, 8.5vw, 36px);
+    font-size: 21px;
   }
   .category-statement dl {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
   }
   .category-statement dl > div {
     min-width: 0;
     padding: 0 12px;
   }
-  .category-statement dl > div:nth-child(odd) {
+  .category-statement dl > div:first-child {
     border-left: 0;
     padding-left: 0;
   }
-  .category-statement dl > div:last-child {
-    grid-column: 1 / -1;
-    padding-top: 15px;
-    border-top: 1px solid var(--hairline);
+  .category-statement dd {
+    font-size: 20px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .category-workspace {
+    margin-top: 16px;
   }
 }

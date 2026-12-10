@@ -8,14 +8,14 @@ import { MoneyPipe } from '../../../../shared/pipes/money.pipe';
 import { PercentPipe } from '../../../../shared/pipes/percent.pipe';
 import { CycleDatePipe } from '../../../../shared/pipes/cycle-date.pipe';
 import { CategoryIconComponent } from '../../../../shared/components/category-icon/category-icon.component';
-import { LucidePencil, LucideTags, LucideTrash2 } from '@lucide/angular';
+import { LucideTags } from '@lucide/angular';
+import { RowActionsComponent } from '../../../../shared/components/row-actions/row-actions.component';
 @Component({
   selector: 'app-category-directory',
   standalone: true,
   imports: [
-    LucidePencil,
+    RowActionsComponent,
     LucideTags,
-    LucideTrash2,
     MoneyPipe,
     PercentPipe,
     CycleDatePipe,

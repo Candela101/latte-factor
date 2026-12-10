@@ -1,18 +1,15 @@
 <section id="categorias" class="category-view" aria-labelledby="category-page-title">
   <header class="category-intro">
     <div>
-      <h1 id="category-page-title" tabindex="-1">Cada gasto, en su lugar.</h1>
-      <p>
-        Mira qué partes sostienen tu ciclo y mantén tus categorías claras, sin convertirlas en
-        contabilidad.
-      </p>
+      <h1 id="category-page-title" tabindex="-1">Categorías</h1>
+      <p>Organiza tus gastos y descubre dónde van.</p>
     </div>
     <div class="category-intro-actions">
       <span class="cycle-caption">
         <span class="mono-label">Ciclo actual</span>
         <strong
-          >{{ store.cycleStart() | cycleDate: store.demoToday }} –
-          {{ store.cycleEnd() | cycleDate: store.demoToday }}</strong
+          >{{ store.cycleStart() | cycleDate: store.today() }} –
+          {{ store.cycleEnd() | cycleDate: store.today() }}</strong
         >
       </span>
       <button class="button button-primary" type="button" (click)="openCategoryDialog()">
@@ -52,7 +49,7 @@
       [categories]="store.categoryInsights()"
       [pendingDeleteKey]="pendingCategoryDeleteKey()"
       [fallbackName]="store.categoryName('other')"
-      [today]="store.demoToday"
+      [today]="store.today()"
       (addExpense)="addExpense.emit()"
       (editCategory)="openCategoryDialog($event)"
       (deleteRequested)="requestCategoryDelete($event)"

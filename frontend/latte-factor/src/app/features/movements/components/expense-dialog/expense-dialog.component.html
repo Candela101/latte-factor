@@ -13,19 +13,44 @@
           inputmode="decimal"
           placeholder="0,00"
           autocomplete="off"
+          required
           [formControl]="form.controls.amount"
-          [attr.aria-invalid]="formError() ? 'true' : null"
-          [attr.aria-describedby]="'amount-help' + (formError() ? ' expense-error' : '')"
+          [attr.aria-invalid]="errors().amount ? 'true' : null"
+          [attr.aria-describedby]="'amount-help' + (errors().amount ? ' amount-error' : '')"
         />
         <span aria-hidden="true">EUR</span>
       </span>
       <small id="amount-help">Usa coma o punto para los decimales.</small>
+      @if (errors().amount) {
+        <span id="amount-error" class="form-error" role="alert">{{ errors().amount }}</span>
+      }
     </label>
 
-    <fieldset class="category-fieldset">
+    <fieldset
+      class="category-fieldset"
+      [attr.aria-invalid]="errors().category ? 'true' : null"
+      [attr.aria-describedby]="errors().category ? 'category-error' : null"
+    >
       <legend>Categoría <b aria-hidden="true">*</b></legend>
-      <div class="quick-categories">
-        @for (category of categories(); track category.key) {
+      @if (categories().length > 8 && showAllCategories()) {
+        <label class="field category-search">
+          <span>Buscar categoría</span>
+          <input
+            type="search"
+            placeholder="Nombre de la categoría"
+            [formControl]="categorySearch"
+          />
+        </label>
+        <p class="category-selection" role="status">
+          {{
+            selectedCategory()
+              ? 'Seleccionada: ' + selectedCategory()!.name
+              : 'Selecciona una categoría'
+          }}
+        </p>
+      }
+      <div #categoryChoices class="quick-categories" [class.is-searching]="showAllCategories()">
+        @for (category of visibleCategories(); track category.key) {
           <button
             type="button"
             class="quick-category"
@@ -38,11 +63,45 @@
           </button>
         }
       </div>
+      @if (categories().length > 8) {
+        @if (showAllCategories() && !visibleCategories().length) {
+          <p class="category-selection" role="status">
+            No hay categorías con ese nombre. Prueba otra búsqueda.
+          </p>
+        }
+        <button
+          type="button"
+          class="text-button"
+          [attr.aria-expanded]="showAllCategories()"
+          (click)="showAllCategories.set(!showAllCategories())"
+        >
+          {{
+            showAllCategories()
+              ? 'Ver categorías recientes'
+              : 'Ver todas (' + categories().length + ')'
+          }}
+        </button>
+      }
+      @if (errors().category) {
+        <p id="category-error" class="form-error" role="alert">{{ errors().category }}</p>
+      }
     </fieldset>
 
     <label class="field">
       <span>Fecha <b aria-hidden="true">*</b></span>
-      <input type="date" [formControl]="form.controls.date" />
+      <input
+        #dateField
+        type="date"
+        required
+        [min]="cycle().start"
+        [max]="cycle().end"
+        [formControl]="form.controls.date"
+        [attr.aria-invalid]="errors().date ? 'true' : null"
+        [attr.aria-describedby]="errors().date ? 'date-error' : null"
+      />
+      @if (errors().date) {
+        <span id="date-error" class="form-error" role="alert">{{ errors().date }}</span>
+      }
     </label>
 
     <label class="field">
@@ -54,13 +113,6 @@
         [formControl]="form.controls.description"
       />
     </label>
-
-    @if (formError()) {
-      <p id="expense-error" class="form-error" role="alert">
-        <svg lucideCircleAlert size="16" strokeWidth="1.8" aria-hidden="true"></svg>
-        {{ formError() }}
-      </p>
-    }
 
     <footer class="dialog-actions">
       <button class="button button-secondary" type="button" (click)="closed.emit()">

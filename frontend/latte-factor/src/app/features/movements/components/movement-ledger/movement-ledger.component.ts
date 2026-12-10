@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { Expense, ExpenseGroup } from '../../../../core/models/finance.model';
-import { LucidePencil, LucidePlus, LucideSearch, LucideTrash2 } from '@lucide/angular';
+import { LucidePlus, LucideSearch } from '@lucide/angular';
+import { RowActionsComponent } from '../../../../shared/components/row-actions/row-actions.component';
 import { MoneyPipe } from '../../../../shared/pipes/money.pipe';
 import { CycleDatePipe } from '../../../../shared/pipes/cycle-date.pipe';
 import { CategoryIconComponent } from '../../../../shared/components/category-icon/category-icon.component';
@@ -8,10 +9,9 @@ import { CategoryIconComponent } from '../../../../shared/components/category-ic
   selector: 'app-movement-ledger',
   standalone: true,
   imports: [
-    LucidePencil,
+    RowActionsComponent,
     LucidePlus,
     LucideSearch,
-    LucideTrash2,
     MoneyPipe,
     CycleDatePipe,
     CategoryIconComponent,

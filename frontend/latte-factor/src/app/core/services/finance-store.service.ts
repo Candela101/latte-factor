@@ -1,4 +1,4 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import {
   CategoryDefinition,
   CategoryIconKey,
@@ -18,9 +18,32 @@ import {
   elapsedDaysInclusive,
   slugify,
 } from '../utils/finance.utils';
-import { formatPercent } from '../../shared/utils/format.utils';
+import { FinancePersistenceScope, FinancePersistenceService } from './finance-persistence.service';
+
+interface PersistedFinanceState {
+  readonly version: 1;
+  readonly cycle: CycleSettings;
+  readonly expenses: readonly Expense[];
+  readonly categories: readonly CategoryDefinition[];
+  readonly accumulatedSavings: number;
+  readonly setupRequired: boolean;
+}
+
+const CATEGORY_ICON_KEYS: ReadonlySet<CategoryIconKey> = new Set([
+  'coffee',
+  'food',
+  'transport',
+  'subscriptions',
+  'home',
+  'health',
+  'shopping',
+  'other',
+]);
+
 @Injectable({ providedIn: 'root' })
 export class FinanceStore {
+  private readonly persistence = inject(FinancePersistenceService);
+  private persistenceScope: FinancePersistenceScope | null = null;
   private readonly cycleState = signal<CycleSettings>({ ...DEFAULT_CYCLE });
   readonly cycle = this.cycleState.asReadonly();
   private readonly expenseState = signal<readonly Expense[]>([]);
@@ -35,7 +58,13 @@ export class FinanceStore {
   readonly setupRequired = this.setupState.asReadonly();
   private readonly accumulatedState = signal(0);
   readonly accumulatedSavings = this.accumulatedState.asReadonly();
-  readonly demoToday = DEMO_TODAY;
+  private readonly persistenceAvailableState = signal(true);
+  readonly persistenceAvailable = this.persistenceAvailableState.asReadonly();
+  readonly today = computed(() => {
+    if (this.demoMode()) return DEMO_TODAY;
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  });
   readonly salary = computed(() => this.cycle().salary);
   readonly fixedExpenses = computed(() => this.cycle().fixed);
   readonly reservedSavings = computed(() => this.cycle().savings);
@@ -68,21 +97,34 @@ export class FinanceStore {
     available: this.available(),
     delta: this.paceDelta(),
     status: this.paceStatus(),
-    explanation: this.paceExplanation(),
     spentPercent: this.spentPercent(),
     elapsed: this.cycleElapsed(),
-    days: this.cycleDays(),
+    remainingDays: this.remainingDays(),
+    dailyAvailable: this.remainingDays() ? Math.max(0, this.available()) / this.remainingDays() : 0,
+    upcoming: this.today() < this.cycleStart(),
   }));
   initializeFromQuery(search: string): void {
     const demo = new URLSearchParams(search).get('demo') === '1';
+    const scope: FinancePersistenceScope = demo ? 'demo' : 'personal';
+    if (this.persistenceScope === scope) return;
+
+    this.persistenceScope = scope;
     this.demoState.set(demo);
-    this.setupState.set(!demo);
-    this.expenseState.set(demo ? DEMO_EXPENSES.map((expense) => ({ ...expense })) : []);
-    this.accumulatedState.set(demo ? 1860 : 0);
+    const stored = this.persistence.read(scope);
+    this.persistenceAvailableState.set(stored.available);
+
+    if (isPersistedFinanceState(stored.value)) {
+      this.restore(stored.value);
+      return;
+    }
+
+    if (stored.value !== null) this.persistence.clear(scope);
+    this.restoreDefaults(scope);
   }
   applyCycleSettings(settings: CycleSettings): void {
     this.cycleState.set({ ...settings });
     this.setupState.set(false);
+    this.persist();
   }
   categoryName(key: CategoryKey): string {
     return this.categoriesByKey().get(key)?.name ?? 'Gasto';
@@ -99,9 +141,11 @@ export class FinanceStore {
         ? [expense, ...expenses]
         : expenses.map((current) => (current.id === id ? expense : current)),
     );
+    this.persist();
   }
   deleteExpense(id: number): void {
     this.expenseState.update((expenses) => expenses.filter((expense) => expense.id !== id));
+    this.persist();
   }
   saveCategory(
     name: string,
@@ -130,6 +174,7 @@ export class FinanceStore {
         ? categories.map((current) => (current.key === editingKey ? category : current))
         : [...categories, category],
     );
+    this.persist();
     return null;
   }
   deleteCategory(key: CategoryKey): number {
@@ -143,7 +188,51 @@ export class FinanceStore {
     this.categoriesState.update((categories) =>
       categories.filter((category) => category.key !== key),
     );
+    this.persist();
     return moved;
+  }
+
+  resetCurrentData(): void {
+    const scope = this.persistenceScope ?? (this.demoMode() ? 'demo' : 'personal');
+    this.persistenceAvailableState.set(this.persistence.clear(scope));
+    this.restoreDefaults(scope);
+  }
+
+  private persist(): void {
+    if (!this.persistenceScope) return;
+    const state: PersistedFinanceState = {
+      version: 1,
+      cycle: { ...this.cycle() },
+      expenses: this.expenses().map((expense) => ({ ...expense })),
+      categories: this.categoryDefinitions().map((category) => ({ ...category })),
+      accumulatedSavings: this.accumulatedSavings(),
+      setupRequired: this.setupRequired(),
+    };
+    this.persistenceAvailableState.set(this.persistence.write(this.persistenceScope, state));
+  }
+
+  private restore(state: PersistedFinanceState): void {
+    this.cycleState.set({ ...state.cycle });
+    this.expenseState.set(state.expenses.map((expense) => ({ ...expense })));
+    this.categoriesState.set(state.categories.map((category) => ({ ...category })));
+    this.accumulatedState.set(state.accumulatedSavings);
+    this.setupState.set(state.setupRequired);
+  }
+
+  private restoreDefaults(scope: FinancePersistenceScope): void {
+    const demo = scope === 'demo';
+    const now = new Date();
+    const month = this.today().slice(0, 7);
+    const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+    this.cycleState.set(
+      demo
+        ? { ...DEFAULT_CYCLE }
+        : { ...DEFAULT_CYCLE, start: `${month}-01`, end: `${month}-${lastDay}` },
+    );
+    this.expenseState.set(demo ? DEMO_EXPENSES.map((expense) => ({ ...expense })) : []);
+    this.categoriesState.set(DEFAULT_CATEGORIES.map((category) => ({ ...category })));
+    this.accumulatedState.set(demo ? 1860 : 0);
+    this.setupState.set(!demo);
   }
   readonly usableBase = computed(() =>
     calculateUsableBase(
@@ -167,7 +256,7 @@ export class FinanceStore {
   readonly cycleDays = computed(() => daysBetweenInclusive(this.cycleStart(), this.cycleEnd()));
 
   readonly cycleElapsed = computed(() => {
-    const daysPassed = elapsedDaysInclusive(this.cycleStart(), this.demoToday);
+    const daysPassed = elapsedDaysInclusive(this.cycleStart(), this.today());
     return Math.min(100, Math.max(0, (daysPassed / this.cycleDays()) * 100));
   });
 
@@ -175,9 +264,17 @@ export class FinanceStore {
     this.usableBase() === 0 ? 0 : Math.min(100, (this.spent() / this.usableBase()) * 100),
   );
 
+  readonly remainingDays = computed(() => {
+    if (this.today() > this.cycleEnd()) return 0;
+    const start = this.today() < this.cycleStart() ? this.cycleStart() : this.today();
+    return daysBetweenInclusive(start, this.cycleEnd());
+  });
+
   readonly paceDelta = computed(() => this.cycleElapsed() - this.spentPercent());
 
   readonly paceStatus = computed(() => {
+    if (this.today() > this.cycleEnd()) return 'Ciclo finalizado';
+    if (this.today() < this.cycleStart()) return 'Tu ciclo aún no ha empezado';
     if (this.available() <= 0) {
       return 'Base utilizable agotada';
     }
@@ -188,17 +285,6 @@ export class FinanceStore {
       return 'Vas acompasado';
     }
     return 'Gasto por delante del ritmo';
-  });
-
-  readonly paceExplanation = computed(() => {
-    const delta = Math.abs(this.paceDelta());
-    if (this.available() <= 0) {
-      return 'La base utilizable ya está comprometida. Puedes revisar las reservas del ciclo.';
-    }
-    if (this.paceDelta() >= 0) {
-      return `Has usado ${formatPercent(this.spentPercent())} de la base utilizable y ha pasado el ${formatPercent(this.cycleElapsed())} del ciclo.`;
-    }
-    return `Has usado ${formatPercent(this.spentPercent())} de la base utilizable, ${formatPercent(delta)} por encima del tiempo transcurrido.`;
   });
 
   readonly categoryInsights = computed(() => {
@@ -234,4 +320,88 @@ export class FinanceStore {
   readonly leadingCategory = computed(() => this.categoryInsights().at(0));
 
   readonly recentExpenses = computed(() => this.expenseViews().slice(0, 4));
+  readonly recentCategoryKeys = computed(() => [
+    ...new Set(this.expenseViews().map((expense) => expense.category)),
+  ]);
+}
+
+function isPersistedFinanceState(value: unknown): value is PersistedFinanceState {
+  if (!isRecord(value) || value['version'] !== 1) return false;
+
+  const cycle = value['cycle'];
+  const expenses = value['expenses'];
+  const categories = value['categories'];
+  const accumulatedSavings = value['accumulatedSavings'];
+  const setupRequired = value['setupRequired'];
+
+  if (
+    !isCycleSettings(cycle) ||
+    !Array.isArray(expenses) ||
+    !Array.isArray(categories) ||
+    !expenses.every(isExpense) ||
+    !categories.every(isCategoryDefinition) ||
+    !isNonNegativeNumber(accumulatedSavings) ||
+    typeof setupRequired !== 'boolean'
+  ) {
+    return false;
+  }
+
+  const categoryKeys = new Set(categories.map((category) => category.key));
+  return (
+    categoryKeys.size === categories.length &&
+    categoryKeys.has('other') &&
+    expenses.every((expense) => categoryKeys.has(expense.category))
+  );
+}
+
+function isCycleSettings(value: unknown): value is CycleSettings {
+  if (!isRecord(value)) return false;
+  return (
+    isPositiveNumber(value['salary']) &&
+    isNonNegativeNumber(value['fixed']) &&
+    isNonNegativeNumber(value['savings']) &&
+    isNonNegativeNumber(value['commitments']) &&
+    isDateString(value['start']) &&
+    isDateString(value['end']) &&
+    value['start'] <= value['end']
+  );
+}
+
+function isExpense(value: unknown): value is Expense {
+  if (!isRecord(value)) return false;
+  return (
+    isNonNegativeNumber(value['id']) &&
+    isPositiveNumber(value['amount']) &&
+    typeof value['category'] === 'string' &&
+    isDateString(value['date']) &&
+    typeof value['description'] === 'string'
+  );
+}
+
+function isCategoryDefinition(value: unknown): value is CategoryDefinition {
+  if (!isRecord(value)) return false;
+  return (
+    typeof value['key'] === 'string' &&
+    value['key'].length > 0 &&
+    typeof value['name'] === 'string' &&
+    value['name'].trim().length > 0 &&
+    typeof value['iconKey'] === 'string' &&
+    CATEGORY_ICON_KEYS.has(value['iconKey'] as CategoryIconKey)
+  );
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
+function isPositiveNumber(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value > 0;
+}
+
+function isNonNegativeNumber(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0;
+}
+
+function isDateString(value: unknown): value is string {
+  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value);
 }

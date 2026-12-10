@@ -5,7 +5,6 @@
     [demoMode]="store.demoMode()"
     [setupRequired]="store.setupRequired()"
     (navigate)="activateNav($event)"
-    (addExpense)="openExpenseDialog()"
   />
   <main id="contenido" class="main-content" tabindex="-1">
     @if (store.setupRequired()) {
@@ -31,13 +30,16 @@
     }
   </main>
   <app-notification />
-  <app-navigation [active]="currentSection()" [mobile]="true" (navigate)="activateNav($event)" />
+  @if (!store.setupRequired()) {
+    <app-navigation [active]="currentSection()" [mobile]="true" (navigate)="activateNav($event)" />
+  }
   @if (expenseDialogOpen()) {
     <app-expense-dialog
       [expense]="editingExpense()"
       [categories]="store.categoryDefinitions()"
+      [recentCategoryKeys]="store.recentCategoryKeys()"
       [cycle]="store.cycle()"
-      [today]="store.demoToday"
+      [today]="store.today()"
       (saved)="saveExpense($event)"
       (closed)="expenseDialogOpen.set(false)"
     />

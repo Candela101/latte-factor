@@ -51,7 +51,7 @@ export class CategoriesComponent {
     this.schedule(() => {
       if (categoryKey) {
         this.categoryDeleteRow(categoryKey)
-          ?.querySelector<HTMLElement>('[data-category-delete-trigger]')
+          ?.querySelector<HTMLElement>('[data-category-delete-trigger] button')
           ?.focus();
       }
       this.categoryDeleteFocusKey = undefined;

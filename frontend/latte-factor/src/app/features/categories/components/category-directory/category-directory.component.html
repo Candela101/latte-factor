@@ -1,11 +1,11 @@
 <section class="category-directory panel" aria-labelledby="category-directory-title">
   <header class="category-directory-heading">
     <div>
-      <h2 id="category-directory-title" tabindex="-1">Tu índice de categorías</h2>
+      <h2 id="category-directory-title" tabindex="-1">Tus categorías</h2>
       <p>{{ categories().length }} categorías disponibles al registrar un gasto.</p>
     </div>
-    <button class="text-button" type="button" (click)="addExpense.emit()">
-      Registrar un gasto
+    <button data-add-expense class="text-button" type="button" (click)="addExpense.emit()">
+      Añadir gasto
     </button>
   </header>
 
@@ -71,30 +71,15 @@
               </button>
             </span>
           } @else {
-            <span class="directory-actions">
-              <button
-                class="icon-button compact-icon-button"
-                type="button"
-                [attr.aria-label]="'Editar categoría ' + category.name"
-                (click)="editCategory.emit(category)"
-              >
-                <svg lucidePencil size="15" strokeWidth="1.8" aria-hidden="true"></svg>
-              </button>
-              <button
-                class="icon-button compact-icon-button"
-                type="button"
-                data-category-delete-trigger
-                [disabled]="category.key === 'other'"
-                [attr.aria-label]="
-                  category.key === 'other'
-                    ? 'La categoría Otros no se puede eliminar'
-                    : 'Eliminar categoría ' + category.name
-                "
-                (click)="deleteRequested.emit(category)"
-              >
-                <svg lucideTrash2 size="15" strokeWidth="1.8" aria-hidden="true"></svg>
-              </button>
-            </span>
+            <app-row-actions
+              class="directory-actions"
+              [label]="'categoría ' + category.name"
+              [menuId]="'category-actions-' + category.key"
+              [deleteDisabled]="category.key === 'other'"
+              data-category-delete-trigger
+              (editRequested)="editCategory.emit(category)"
+              (deleteRequested)="deleteRequested.emit(category)"
+            />
           }
         </li>
       }

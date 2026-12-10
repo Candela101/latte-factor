@@ -104,7 +104,7 @@ svg {
 .mono-label {
   color: var(--ink-secondary);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.09em;
   line-height: 1.2;
@@ -112,7 +112,7 @@ svg {
 }
 
 .button {
-  min-height: 42px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -176,8 +176,8 @@ h3 {
 
 h1 {
   max-width: 720px;
-  font-size: clamp(44px, 6vw, 68px);
-  line-height: 1.02;
+  font-size: clamp(32px, 3.5vw, 44px);
+  line-height: 1.12;
 }
 
 .panel {
@@ -192,11 +192,14 @@ h1 {
 
 .text-button {
   width: fit-content;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
   border: 0;
   padding: 0;
   background: transparent;
   color: var(--cognac-text);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   text-decoration: underline;
   text-decoration-color: transparent;
@@ -337,8 +340,8 @@ h1 {
 }
 
 .compact-icon-button {
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
 }
 
 .directory-icon svg {
@@ -403,20 +406,29 @@ h1 {
   gap: 7px;
   min-width: 0;
   color: var(--ink-secondary);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
 }
 
 .field input {
   width: 100%;
-  min-height: 43px;
+  min-height: 46px;
   border: 1px solid var(--hairline-strong);
   border-radius: 7px;
   padding: 0 11px;
-  outline: 0;
   background: var(--bone);
   color: var(--ink);
-  font-size: 14px;
+  font-size: 16px;
+}
+
+.field input::placeholder {
+  color: var(--ink-secondary);
+  opacity: 1;
+}
+
+.field input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .field input:focus {
@@ -444,12 +456,12 @@ h1 {
   transform: translateY(-50%);
   color: var(--ink-secondary);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .icon-button {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   flex: 0 0 auto;
@@ -466,7 +478,7 @@ h1 {
 
 .field small {
   color: var(--ink-secondary);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
 }
 
@@ -485,7 +497,7 @@ h1 {
 .category-fieldset legend {
   margin-bottom: 8px;
   color: var(--ink-secondary);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
 }
 
@@ -515,6 +527,17 @@ h1 {
   padding-top: 5px;
 }
 
+.dialog-confirmation {
+  display: grid;
+  gap: 22px;
+  padding: 22px 24px 24px;
+}
+
+.dialog-confirmation > p {
+  color: var(--ink-secondary);
+  font-size: 13px;
+}
+
 .loading-dot {
   width: 12px;
   height: 12px;
@@ -542,7 +565,7 @@ h1 {
     scroll-padding-bottom: 84px;
   }
   h1 {
-    font-size: clamp(42px, 14vw, 58px);
+    font-size: clamp(30px, 8vw, 34px);
   }
   .section-heading {
     grid-template-columns: 1fr;
@@ -561,8 +584,8 @@ h1 {
     max-width: 120px;
   }
   .compact-icon-button {
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
   }
   .dialog-actions {
     position: sticky;
@@ -572,6 +595,9 @@ h1 {
   }
   .dialog-actions .button {
     flex: 1;
+  }
+  .dialog-confirmation {
+    padding-inline: 18px;
   }
 }
 

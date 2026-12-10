@@ -48,25 +48,14 @@
                     <button type="button" (click)="deleteCancelled.emit()">No</button>
                   </span>
                 } @else {
-                  <span class="ledger-actions">
-                    <button
-                      class="icon-button compact-icon-button"
-                      type="button"
-                      [attr.aria-label]="'Editar ' + expense.description"
-                      (click)="editExpense.emit(expense)"
-                    >
-                      <svg lucidePencil size="15" strokeWidth="1.8" aria-hidden="true"></svg>
-                    </button>
-                    <button
-                      class="icon-button compact-icon-button"
-                      type="button"
-                      [attr.data-delete-trigger]="expense.id"
-                      [attr.aria-label]="'Eliminar ' + expense.description"
-                      (click)="deleteRequested.emit(expense.id)"
-                    >
-                      <svg lucideTrash2 size="15" strokeWidth="1.8" aria-hidden="true"></svg>
-                    </button>
-                  </span>
+                  <app-row-actions
+                    class="ledger-actions"
+                    [label]="expense.description"
+                    [menuId]="'movement-actions-' + expense.id"
+                    [attr.data-delete-trigger]="expense.id"
+                    (editRequested)="editExpense.emit(expense)"
+                    (deleteRequested)="deleteRequested.emit(expense.id)"
+                  />
                 }
               </li>
             }
